@@ -10,8 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TransacoesRouteImport } from './routes/transacoes'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as RelatoriosRouteImport } from './routes/relatorios'
 import { Route as MetasRouteImport } from './routes/metas'
+import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
 import { Route as CategoriasRouteImport } from './routes/categorias'
 import { Route as CartoesRouteImport } from './routes/cartoes'
 import { Route as CalendarioRouteImport } from './routes/calendario'
@@ -22,6 +24,11 @@ const TransacoesRoute = TransacoesRouteImport.update({
   path: '/transacoes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RelatoriosRoute = RelatoriosRouteImport.update({
   id: '/relatorios',
   path: '/relatorios',
@@ -30,6 +37,11 @@ const RelatoriosRoute = RelatoriosRouteImport.update({
 const MetasRoute = MetasRouteImport.update({
   id: '/metas',
   path: '/metas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CategoriasRoute = CategoriasRouteImport.update({
@@ -58,8 +70,10 @@ export interface FileRoutesByFullPath {
   '/calendario': typeof CalendarioRoute
   '/cartoes': typeof CartoesRoute
   '/categorias': typeof CategoriasRoute
+  '/configuracoes': typeof ConfiguracoesRoute
   '/metas': typeof MetasRoute
   '/relatorios': typeof RelatoriosRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/transacoes': typeof TransacoesRoute
 }
 export interface FileRoutesByTo {
@@ -67,8 +81,10 @@ export interface FileRoutesByTo {
   '/calendario': typeof CalendarioRoute
   '/cartoes': typeof CartoesRoute
   '/categorias': typeof CategoriasRoute
+  '/configuracoes': typeof ConfiguracoesRoute
   '/metas': typeof MetasRoute
   '/relatorios': typeof RelatoriosRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/transacoes': typeof TransacoesRoute
 }
 export interface FileRoutesById {
@@ -77,8 +93,10 @@ export interface FileRoutesById {
   '/calendario': typeof CalendarioRoute
   '/cartoes': typeof CartoesRoute
   '/categorias': typeof CategoriasRoute
+  '/configuracoes': typeof ConfiguracoesRoute
   '/metas': typeof MetasRoute
   '/relatorios': typeof RelatoriosRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/transacoes': typeof TransacoesRoute
 }
 export interface FileRouteTypes {
@@ -88,8 +106,10 @@ export interface FileRouteTypes {
     | '/calendario'
     | '/cartoes'
     | '/categorias'
+    | '/configuracoes'
     | '/metas'
     | '/relatorios'
+    | '/sitemap.xml'
     | '/transacoes'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -97,8 +117,10 @@ export interface FileRouteTypes {
     | '/calendario'
     | '/cartoes'
     | '/categorias'
+    | '/configuracoes'
     | '/metas'
     | '/relatorios'
+    | '/sitemap.xml'
     | '/transacoes'
   id:
     | '__root__'
@@ -106,8 +128,10 @@ export interface FileRouteTypes {
     | '/calendario'
     | '/cartoes'
     | '/categorias'
+    | '/configuracoes'
     | '/metas'
     | '/relatorios'
+    | '/sitemap.xml'
     | '/transacoes'
   fileRoutesById: FileRoutesById
 }
@@ -116,8 +140,10 @@ export interface RootRouteChildren {
   CalendarioRoute: typeof CalendarioRoute
   CartoesRoute: typeof CartoesRoute
   CategoriasRoute: typeof CategoriasRoute
+  ConfiguracoesRoute: typeof ConfiguracoesRoute
   MetasRoute: typeof MetasRoute
   RelatoriosRoute: typeof RelatoriosRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TransacoesRoute: typeof TransacoesRoute
 }
 
@@ -128,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/transacoes'
       fullPath: '/transacoes'
       preLoaderRoute: typeof TransacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/relatorios': {
@@ -142,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/metas'
       fullPath: '/metas'
       preLoaderRoute: typeof MetasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/configuracoes': {
+      id: '/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/configuracoes'
+      preLoaderRoute: typeof ConfiguracoesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/categorias': {
@@ -180,8 +220,10 @@ const rootRouteChildren: RootRouteChildren = {
   CalendarioRoute: CalendarioRoute,
   CartoesRoute: CartoesRoute,
   CategoriasRoute: CategoriasRoute,
+  ConfiguracoesRoute: ConfiguracoesRoute,
   MetasRoute: MetasRoute,
   RelatoriosRoute: RelatoriosRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TransacoesRoute: TransacoesRoute,
 }
 export const routeTree = rootRouteImport
