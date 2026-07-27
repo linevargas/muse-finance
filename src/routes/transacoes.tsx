@@ -150,7 +150,7 @@ function TransactionsPage() {
             <tbody>
               {rows.map((t) => {
                 const cat = categories.find((c) => c.id === t.categoryId);
-                const Icon = getIcon(cat?.icon);
+                const Icon = getIcon(t.icon ?? cat?.icon);
                 const card = cards.find((c) => c.id === t.cardId);
                 const acc = accounts.find((a) => a.id === t.accountId);
                 return (
