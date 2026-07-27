@@ -14,12 +14,12 @@ import type { CreditCard as CardType } from "@/lib/finance/types";
 export const Route = createFileRoute("/cartoes")({
   head: () => ({
     meta: [
-      { title: "Cartões e faturas — Nectar Finance" },
+      { title: "Cartões e faturas — Cofri" },
       {
         name: "description",
         content: "Cadastre cartões, acompanhe limite disponível, fatura do mês e próximas parcelas.",
       },
-      { property: "og:title", content: "Cartões e faturas — Nectar Finance" },
+      { property: "og:title", content: "Cartões e faturas — Cofri" },
       { property: "og:description", content: "Limite, utilizado e disponível em cartões ilustrados." },
     ],
   }),

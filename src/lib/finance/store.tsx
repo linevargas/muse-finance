@@ -19,7 +19,7 @@ import type {
   Transaction,
 } from "./types";
 
-const STORAGE_KEY = "nectar-finance-v1";
+const STORAGE_KEY = "cofri-finance-v1";
 
 const uid = () => Math.random().toString(36).slice(2, 10);
 

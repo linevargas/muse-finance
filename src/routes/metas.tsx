@@ -14,12 +14,12 @@ import type { Goal } from "@/lib/finance/types";
 export const Route = createFileRoute("/metas")({
   head: () => ({
     meta: [
-      { title: "Metas — Nectar Finance" },
+      { title: "Metas — Cofri" },
       {
         name: "description",
         content: "Cards em estilo scrapbook para acompanhar viagens, imóveis e reserva de emergência.",
       },
-      { property: "og:title", content: "Metas — Nectar Finance" },
+      { property: "og:title", content: "Metas — Cofri" },
       { property: "og:description", content: "Seus sonhos com prazo, progresso e imagem de capa." },
     ],
   }),

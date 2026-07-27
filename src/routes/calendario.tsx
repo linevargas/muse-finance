@@ -11,12 +11,12 @@ import { getIcon } from "@/lib/finance/icons";
 export const Route = createFileRoute("/calendario")({
   head: () => ({
     meta: [
-      { title: "Calendário financeiro — Nectar Finance" },
+      { title: "Calendário financeiro — Cofri" },
       {
         name: "description",
         content: "Veja receitas e despesas dia a dia e marque o que já foi pago ou recebido.",
       },
-      { property: "og:title", content: "Calendário financeiro — Nectar Finance" },
+      { property: "og:title", content: "Calendário financeiro — Cofri" },
       { property: "og:description", content: "Adesivos diários mostram o movimento do seu mês." },
     ],
   }),

@@ -11,13 +11,13 @@ import { getIcon } from "@/lib/finance/icons";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Nectar Finance — Planejamento financeiro com alma editorial" },
+      { title: "Cofri — Planejamento financeiro com alma editorial" },
       {
         name: "description",
         content:
           "Organize receitas, despesas, metas e cartões em uma plataforma financeira criativa, leve e feita para você gostar de abrir todo dia.",
       },
-      { property: "og:title", content: "Nectar Finance — Planejamento financeiro pessoal" },
+      { property: "og:title", content: "Cofri — Planejamento financeiro pessoal" },
       {
         property: "og:description",
         content: "Dashboard, metas, calendário e relatórios com identidade visual única.",

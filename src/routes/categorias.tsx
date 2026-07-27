@@ -14,12 +14,12 @@ import type { Category } from "@/lib/finance/types";
 export const Route = createFileRoute("/categorias")({
   head: () => ({
     meta: [
-      { title: "Categorias — Nectar Finance" },
+      { title: "Categorias — Cofri" },
       {
         name: "description",
         content: "Crie categorias com ícone, cor e descrição para classificar cada lançamento.",
       },
-      { property: "og:title", content: "Categorias — Nectar Finance" },
+      { property: "og:title", content: "Categorias — Cofri" },
       { property: "og:description", content: "Mais de 30 ícones para organizar seu dinheiro." },
     ],
   }),

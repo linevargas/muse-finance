@@ -19,12 +19,12 @@ import { formatCurrency, MONTHS, monthKey } from "@/lib/finance/format";
 export const Route = createFileRoute("/relatorios")({
   head: () => ({
     meta: [
-      { title: "Relatórios — Nectar Finance" },
+      { title: "Relatórios — Cofri" },
       {
         name: "description",
         content: "Receitas x despesas, categorias, evolução do patrimônio e resumo anual em gráficos.",
       },
-      { property: "og:title", content: "Relatórios — Nectar Finance" },
+      { property: "og:title", content: "Relatórios — Cofri" },
       { property: "og:description", content: "Entenda seus padrões financeiros de forma visual." },
     ],
   }),
