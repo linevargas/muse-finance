@@ -29,6 +29,8 @@ export function TransactionModal({
   const [date, setDate] = useState(todayISO());
   const [notes, setNotes] = useState("");
   const [paid, setPaid] = useState(true);
+  const [icon, setIcon] = useState<string>("cart");
+
   const [split, setSplit] = useState(false);
   const [installments, setInstallments] = useState(2);
 
@@ -44,6 +46,7 @@ export function TransactionModal({
       setDate(editing.date);
       setNotes(editing.notes ?? "");
       setPaid(editing.paid);
+      setIcon(editing.icon ?? categories.find((c) => c.id === editing.categoryId)?.icon ?? "cart");
       setSplit(false);
     } else {
       setDescription("");
@@ -51,10 +54,13 @@ export function TransactionModal({
       setDate(todayISO());
       setNotes("");
       setPaid(true);
+      setIcon(categories.find((c) => c.id === categoryId)?.icon ?? "cart");
       setSplit(false);
       setInstallments(2);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, editing]);
+
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
