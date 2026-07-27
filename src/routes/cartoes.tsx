@@ -166,7 +166,7 @@ function CardsPage() {
           <div className="mt-3 space-y-2">
             {invoiceItems.map((t) => {
               const cat = categories.find((c) => c.id === t.categoryId);
-              const Icon = getIcon(cat?.icon);
+              const Icon = getIcon(t.icon ?? cat?.icon);
               return (
                 <div
                   key={t.id}
