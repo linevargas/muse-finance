@@ -131,10 +131,10 @@ function ReportsPage() {
       </section>
 
       <div className="mt-6 grid items-stretch gap-6 lg:grid-cols-2">
-        <section className="card-soft flex flex-col p-6">
+        <section className="card-soft p-6">
           <p className="eyebrow">Receitas x Despesas</p>
           <h2 className="mb-4 text-2xl text-primary">Comparação dos 6 meses</h2>
-          <div className="h-[280px] flex-1">
+          <div className="h-[280px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={monthly} margin={{ top: 8, right: 8 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
@@ -148,10 +148,10 @@ function ReportsPage() {
           </div>
         </section>
 
-        <section className="card-soft flex flex-col p-6">
+        <section className="card-soft p-6">
           <p className="eyebrow">Evolução</p>
           <h2 className="mb-4 text-2xl text-primary">Patrimônio acumulado</h2>
-          <div className="h-[280px] flex-1">
+          <div className="h-[280px]">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={patrimony} margin={{ top: 8, right: 8 }}>
                 <defs>

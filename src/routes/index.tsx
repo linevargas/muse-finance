@@ -198,7 +198,7 @@ function Dashboard() {
         <p className="eyebrow">Gastos por categoria</p>
         <h2 className="text-2xl text-primary">Onde o dinheiro passeou</h2>
         <div className="mt-4 grid gap-6 sm:grid-cols-[220px_1fr] sm:items-center">
-          <div className="h-[210px]">
+          <div className="mx-auto h-[210px] w-[210px]">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
