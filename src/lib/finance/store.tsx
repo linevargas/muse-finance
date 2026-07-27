@@ -31,6 +31,8 @@ export interface NewTransactionInput {
   cardId?: string;
   amount: number;
   date: string;
+  icon?: string;
+
   notes?: string;
   paid: boolean;
   installments?: number;

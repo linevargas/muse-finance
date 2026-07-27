@@ -40,6 +40,8 @@ export interface Transaction {
   cardId?: string;
   amount: number;
   date: string; // ISO yyyy-mm-dd
+  icon?: string; // optional per-transaction lucide icon key
+
   notes?: string;
   paid: boolean;
   installment?: { current: number; total: number; groupId: string };
