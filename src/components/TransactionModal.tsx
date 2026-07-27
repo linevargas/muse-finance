@@ -75,8 +75,10 @@ export function TransactionModal({
         cardId: cardId || undefined,
         amount: value,
         date,
+        icon,
         notes,
         paid,
+
       });
     } else {
       addTransaction({
@@ -87,8 +89,10 @@ export function TransactionModal({
         cardId: cardId || undefined,
         amount: value,
         date,
+        icon,
         notes,
         paid,
+
         installments: split ? installments : 1,
       });
     }
