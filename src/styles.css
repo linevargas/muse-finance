@@ -298,7 +298,7 @@
 }
 
 @utility scallop-dots {
-  background-image: radial-gradient(circle at 12px 12px, var(--primary) 11px, transparent 12px);
+  background-image: radial-gradient(circle at 12px 12px, var(--card) 11px, transparent 12px);
   background-size: 30px 24px;
   background-repeat: repeat-x;
 }

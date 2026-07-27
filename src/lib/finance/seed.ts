@@ -265,7 +265,7 @@ export const seedData: FinanceData = {
   ],
   settings: {
     name: "Ana Beatriz",
-    email: "ana@nectarfinance.app",
+    email: "ana@cofri.app",
     currency: "BRL",
     theme: "light",
     notifications: { weekly: true, bills: true, goals: false },
