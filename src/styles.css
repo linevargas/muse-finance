@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Nectar Finance — design system
+ * Cofri — design system
  * Editorial retro-modern: cream paper, wine ink, terracotta / sage / gold accents.
  * Serif display (DM Serif Display) + premium sans (Manrope).
  */
@@ -285,4 +285,33 @@
 
 @utility rise-in {
   animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* --- Editorial pattern surfaces (candy-shop reference) ----------------- */
+
+@utility stripes-blush {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--blush) 0 26px,
+    var(--paper) 26px 52px
+  );
+}
+
+@utility scallop-dots {
+  background-image: radial-gradient(circle at 12px 12px, var(--card) 11px, transparent 12px);
+  background-size: 30px 24px;
+  background-repeat: repeat-x;
+}
+
+@utility checker-band {
+  background-image:
+    linear-gradient(45deg, var(--blush) 25%, transparent 25% 75%, var(--blush) 75%),
+    linear-gradient(45deg, var(--blush) 25%, transparent 25% 75%, var(--blush) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  background-color: color-mix(in oklab, var(--terracotta) 55%, var(--paper));
+}
+
+@utility grid-frame {
+  border: 1px solid color-mix(in oklab, var(--wine) 45%, transparent);
 }

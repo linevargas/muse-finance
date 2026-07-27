@@ -11,13 +11,13 @@ import type { Transaction } from "@/lib/finance/types";
 export const Route = createFileRoute("/transacoes")({
   head: () => ({
     meta: [
-      { title: "Transações — Nectar Finance" },
+      { title: "Transações — Cofri" },
       {
         name: "description",
         content:
           "Filtre, pesquise e organize todas as suas receitas e despesas, incluindo compras parceladas.",
       },
-      { property: "og:title", content: "Transações — Nectar Finance" },
+      { property: "og:title", content: "Transações — Cofri" },
       { property: "og:description", content: "Todo o histórico financeiro em uma tabela elegante." },
     ],
   }),
@@ -150,7 +150,7 @@ function TransactionsPage() {
             <tbody>
               {rows.map((t) => {
                 const cat = categories.find((c) => c.id === t.categoryId);
-                const Icon = getIcon(cat?.icon);
+                const Icon = getIcon(t.icon ?? cat?.icon);
                 const card = cards.find((c) => c.id === t.cardId);
                 const acc = accounts.find((a) => a.id === t.accountId);
                 return (

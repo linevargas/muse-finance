@@ -11,12 +11,12 @@ import { formatCurrency } from "@/lib/finance/format";
 export const Route = createFileRoute("/configuracoes")({
   head: () => ({
     meta: [
-      { title: "Configurações — Nectar Finance" },
+      { title: "Configurações — Cofri" },
       {
         name: "description",
         content: "Perfil, tema claro e escuro, moeda, contas bancárias, notificações e backup.",
       },
-      { property: "og:title", content: "Configurações — Nectar Finance" },
+      { property: "og:title", content: "Configurações — Cofri" },
       { property: "og:description", content: "Personalize a plataforma do seu jeito." },
     ],
   }),
@@ -36,7 +36,7 @@ function SettingsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "nectar-backup.json";
+    a.download = "cofri-backup.json";
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -73,7 +73,7 @@ function SettingsPage() {
 
         <section className="card-soft p-6">
           <p className="eyebrow">Aparência e moeda</p>
-          <h2 className="mb-4 text-2xl text-primary">Como a Nectar se veste</h2>
+          <h2 className="mb-4 text-2xl text-primary">Como a Cofri se veste</h2>
           <div className="flex gap-2">
             {(
               [

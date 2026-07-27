@@ -61,7 +61,7 @@ export function AppShell({
             <span className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
               <PiggyBank className="size-5" />
             </span>
-            <span className="font-display text-2xl leading-none text-primary">nectar</span>
+            <span className="font-display text-2xl leading-none text-primary">cofri</span>
           </Link>
           <button
             className="rounded-full p-2 text-muted-foreground lg:hidden"

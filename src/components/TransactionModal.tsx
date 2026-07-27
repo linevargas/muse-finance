@@ -29,6 +29,8 @@ export function TransactionModal({
   const [date, setDate] = useState(todayISO());
   const [notes, setNotes] = useState("");
   const [paid, setPaid] = useState(true);
+  const [icon, setIcon] = useState<string>("cart");
+
   const [split, setSplit] = useState(false);
   const [installments, setInstallments] = useState(2);
 
@@ -44,6 +46,7 @@ export function TransactionModal({
       setDate(editing.date);
       setNotes(editing.notes ?? "");
       setPaid(editing.paid);
+      setIcon(editing.icon ?? categories.find((c) => c.id === editing.categoryId)?.icon ?? "cart");
       setSplit(false);
     } else {
       setDescription("");
@@ -51,10 +54,13 @@ export function TransactionModal({
       setDate(todayISO());
       setNotes("");
       setPaid(true);
+      setIcon(categories.find((c) => c.id === categoryId)?.icon ?? "cart");
       setSplit(false);
       setInstallments(2);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, editing]);
+
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,8 +75,10 @@ export function TransactionModal({
         cardId: cardId || undefined,
         amount: value,
         date,
+        icon,
         notes,
         paid,
+
       });
     } else {
       addTransaction({
@@ -81,8 +89,10 @@ export function TransactionModal({
         cardId: cardId || undefined,
         amount: value,
         date,
+        icon,
         notes,
         paid,
+
         installments: split ? installments : 1,
       });
     }
@@ -210,14 +220,35 @@ export function TransactionModal({
               </div>
 
               <div className="sm:col-span-2">
-                <Label className="eyebrow">Ícone da categoria</Label>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {ICON_KEYS.slice(0, 16).map((key) => {
-                    const Icon = getIcon(key);
-                    return <Icon key={key} className="size-5 text-muted-foreground" />;
-                  })}
+                <Label className="eyebrow">Ícone da transação</Label>
+                <div className="mt-2 max-h-44 overflow-y-auto rounded-2xl border border-border bg-background p-3">
+                  <div className="grid grid-cols-8 gap-1.5 sm:grid-cols-12">
+                    {ICON_KEYS.map((key) => {
+                      const Icon = getIcon(key);
+                      const active = icon === key;
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          title={key}
+                          onClick={() => setIcon(key)}
+                          className={`flex aspect-square items-center justify-center rounded-xl border transition-all hover:-translate-y-0.5 ${
+                            active
+                              ? "border-primary bg-primary text-primary-foreground"
+                              : "border-border bg-card text-muted-foreground hover:text-foreground"
+                          }`}
+                        >
+                          <Icon className="size-4" />
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
+                <p className="mt-1.5 text-xs text-muted-foreground">
+                  {ICON_KEYS.length} ícones disponíveis — o escolhido aparece nas listas e no calendário.
+                </p>
               </div>
+
 
               <div className="sm:col-span-2">
                 <Label className="eyebrow">Observações</Label>

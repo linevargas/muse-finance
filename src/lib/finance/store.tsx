@@ -19,7 +19,7 @@ import type {
   Transaction,
 } from "./types";
 
-const STORAGE_KEY = "nectar-finance-v1";
+const STORAGE_KEY = "cofri-finance-v1";
 
 const uid = () => Math.random().toString(36).slice(2, 10);
 
@@ -31,6 +31,8 @@ export interface NewTransactionInput {
   cardId?: string;
   amount: number;
   date: string;
+  icon?: string;
+
   notes?: string;
   paid: boolean;
   installments?: number;
@@ -107,6 +109,8 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
             categoryId: input.categoryId,
             accountId: input.accountId,
             cardId: input.cardId,
+            icon: input.icon,
+
             amount: each,
             date: addMonths(input.date, i),
             notes: input.notes,
