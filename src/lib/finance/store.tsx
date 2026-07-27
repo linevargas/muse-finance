@@ -109,6 +109,8 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
             categoryId: input.categoryId,
             accountId: input.accountId,
             cardId: input.cardId,
+            icon: input.icon,
+
             amount: each,
             date: addMonths(input.date, i),
             notes: input.notes,
