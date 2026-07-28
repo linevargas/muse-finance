@@ -38,7 +38,7 @@ export const Route = createFileRoute("/api/chat")({
 
         try {
           const result = streamText({
-            model: gateway("google/gemini-3-flash"),
+            model: gateway("google/gemini-3.6-flash"),
             system: SYSTEM,
             messages: [
               ...history.map((m) => ({ role: m.role, content: m.content }) as const),
