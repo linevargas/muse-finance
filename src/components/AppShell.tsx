@@ -15,6 +15,8 @@ import {
   X,
 } from "lucide-react";
 import { Doodles } from "./Doodles";
+import { NotificationBell } from "./NotificationBell";
+import { CelebrationWatcher } from "./CelebrationWatcher";
 import { TransactionModal } from "./TransactionModal";
 import { useFinance } from "@/lib/finance/store";
 
@@ -49,6 +51,7 @@ export function AppShell({
   return (
     <div className="paper-grid min-h-screen bg-background">
       <TransactionModal open={modal} onOpenChange={setModal} />
+      <CelebrationWatcher />
 
       {/* Sidebar */}
       <aside
@@ -130,7 +133,10 @@ export function AppShell({
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{subtitle}</p>
               )}
             </div>
-            {action}
+            <div className="flex items-center gap-3">
+              <NotificationBell />
+              {action}
+            </div>
           </header>
           <div className="relative z-10 rise-in">{children}</div>
         </main>
