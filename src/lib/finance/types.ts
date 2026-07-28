@@ -45,6 +45,7 @@ export interface Transaction {
   notes?: string;
   paid: boolean;
   installment?: { current: number; total: number; groupId: string };
+  recurrence?: { index: number; total: number; groupId: string };
 }
 
 export interface Goal {
