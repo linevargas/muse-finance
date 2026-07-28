@@ -9,6 +9,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
+import { CofriChat } from "@/components/CofriChat";
 import { AppShell } from "@/components/AppShell";
 import { CountUp, ProgressLine } from "@/components/Motion";
 import { MonthPicker, keyOf } from "@/components/MonthPicker";
@@ -300,6 +301,8 @@ function Dashboard() {
                   />
                 ))}
               </div>
+
+              <CofriChat />
 
               <div className="mt-6 flex items-end justify-between border-t border-border pt-4">
                 <div>
