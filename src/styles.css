@@ -1,0 +1,317 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Cofri — design system
+ * Editorial retro-modern: cream paper, wine ink, terracotta / sage / gold accents.
+ * Serif display (DM Serif Display) + premium sans (Manrope).
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 14px);
+  --radius-3xl: calc(var(--radius) + 22px);
+  --radius-4xl: calc(var(--radius) + 34px);
+
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-wine: var(--wine);
+  --color-blush: var(--blush);
+  --color-terracotta: var(--terracotta);
+  --color-sage: var(--sage);
+  --color-gold: var(--gold);
+  --color-ink: var(--ink);
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+  --color-lilac: var(--lilac);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 1rem;
+
+  --cream: oklch(0.973 0.014 85);
+  --paper: oklch(0.988 0.008 90);
+  --wine: oklch(0.33 0.12 15);
+  --blush: oklch(0.9 0.045 15);
+  --terracotta: oklch(0.66 0.13 42);
+  --sage: oklch(0.68 0.06 150);
+  --gold: oklch(0.82 0.1 85);
+  --ink: oklch(0.28 0.06 20);
+  --lilac: oklch(0.83 0.07 290);
+  --income: oklch(0.55 0.1 155);
+  --expense: oklch(0.53 0.16 30);
+
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--wine);
+  --primary-foreground: oklch(0.985 0.01 85);
+  --secondary: oklch(0.945 0.02 60);
+  --secondary-foreground: var(--wine);
+  --muted: oklch(0.95 0.015 70);
+  --muted-foreground: oklch(0.52 0.03 30);
+  --accent: var(--blush);
+  --accent-foreground: var(--wine);
+  --destructive: var(--expense);
+  --destructive-foreground: oklch(0.985 0.01 85);
+  --border: oklch(0.89 0.02 60);
+  --input: oklch(0.89 0.02 60);
+  --ring: var(--terracotta);
+
+  --chart-1: oklch(0.66 0.13 42);
+  --chart-2: oklch(0.68 0.06 150);
+  --chart-3: oklch(0.55 0.14 15);
+  --chart-4: oklch(0.82 0.1 85);
+  --chart-5: oklch(0.75 0.08 290);
+
+  --sidebar: oklch(0.96 0.02 60);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--wine);
+  --sidebar-primary-foreground: oklch(0.985 0.01 85);
+  --sidebar-accent: var(--blush);
+  --sidebar-accent-foreground: var(--wine);
+  --sidebar-border: oklch(0.89 0.02 60);
+  --sidebar-ring: var(--terracotta);
+
+  --shadow-soft: 0 2px 0 0 color-mix(in oklab, var(--wine) 10%, transparent),
+    0 18px 40px -24px color-mix(in oklab, var(--wine) 45%, transparent);
+  --shadow-lift: 0 4px 0 0 color-mix(in oklab, var(--wine) 14%, transparent),
+    0 30px 60px -28px color-mix(in oklab, var(--wine) 55%, transparent);
+  --grid-line: color-mix(in oklab, var(--terracotta) 16%, transparent);
+}
+
+.dark {
+  --cream: oklch(0.22 0.03 25);
+  --paper: oklch(0.26 0.03 25);
+  --wine: oklch(0.72 0.11 18);
+  --blush: oklch(0.36 0.05 15);
+  --ink: oklch(0.95 0.01 85);
+  --income: oklch(0.72 0.11 155);
+  --expense: oklch(0.68 0.14 30);
+
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--wine);
+  --primary-foreground: oklch(0.2 0.03 25);
+  --secondary: oklch(0.3 0.03 30);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.3 0.02 30);
+  --muted-foreground: oklch(0.75 0.02 60);
+  --accent: oklch(0.34 0.05 15);
+  --accent-foreground: var(--ink);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+
+  --sidebar: oklch(0.24 0.03 25);
+  --sidebar-foreground: var(--ink);
+  --sidebar-accent: oklch(0.32 0.04 15);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --grid-line: color-mix(in oklab, var(--gold) 10%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* --- Surfaces --------------------------------------------------------- */
+
+@utility paper-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@utility paper-texture {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--wine) 12%, transparent) 0.5px,
+      transparent 0.5px
+    );
+    background-size: 4px 4px;
+  }
+}
+
+@utility card-soft {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+@utility card-hover {
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+@utility sticker {
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+  &:hover {
+    transform: translateY(-2px) rotate(-2deg) scale(1.03);
+    box-shadow: var(--shadow-lift);
+  }
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+@utility scallop-top {
+  background-image: radial-gradient(circle at 12px 0, transparent 11px, var(--color-card) 12px);
+  background-size: 24px 24px;
+  background-repeat: repeat-x;
+}
+
+@utility eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--foreground) 60%, transparent);
+}
+
+@utility doodle {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.5;
+  animation: float-doodle 7s ease-in-out infinite;
+}
+
+@keyframes float-doodle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(5deg);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility rise-in {
+  animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* --- Editorial pattern surfaces (candy-shop reference) ----------------- */
+
+@utility stripes-blush {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--blush) 0 26px,
+    var(--paper) 26px 52px
+  );
+}
+
+@utility scallop-dots {
+  background-image: radial-gradient(circle at 12px 12px, var(--card) 11px, transparent 12px);
+  background-size: 30px 24px;
+  background-repeat: repeat-x;
+}
+
+@utility checker-band {
+  background-image:
+    linear-gradient(45deg, var(--blush) 25%, transparent 25% 75%, var(--blush) 75%),
+    linear-gradient(45deg, var(--blush) 25%, transparent 25% 75%, var(--blush) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  background-color: color-mix(in oklab, var(--terracotta) 55%, var(--paper));
+}
+
+@utility grid-frame {
+  border: 1px solid color-mix(in oklab, var(--wine) 45%, transparent);
+}
