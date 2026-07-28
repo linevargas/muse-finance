@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CornerDownLeft, PiggyBank, RotateCcw } from "lucide-react";
 import { useFinance, periodKey } from "@/lib/finance/store";
-import { formatCurrency, monthKey } from "@/lib/finance/format";
+import { formatCurrency } from "@/lib/finance/format";
 import { cardUsed } from "@/lib/finance/cards";
 
 type Msg = { role: "user" | "assistant"; content: string };
@@ -55,12 +55,7 @@ export function CofriChat() {
         falta: Math.max(0, g.target - g.saved),
         prazo: g.deadline,
       })),
-      lancamentos: transactions
-        .filter((t) => {
-          const k = monthKey(t.date);
-          return k >= periodKey({ y: period.y, m: period.m - 3 }) && k <= periodKey({ y: period.y, m: period.m + 3 });
-        })
-        .map((t) => ({
+      lancamentos: transactions.map((t) => ({
           tipo: t.type === "income" ? "receita" : "despesa",
           descricao: t.description,
           categoria: cat(t.categoryId),
@@ -68,8 +63,8 @@ export function CofriChat() {
           data: t.date,
           pago: t.paid,
           cartao: cards.find((c) => c.id === t.cardId)?.bank,
-          parcela: t.installment ? `${t.installment.current}/${t.installment.total}` : undefined,
-        })),
+        parcela: t.installment ? `${t.installment.current}/${t.installment.total}` : undefined,
+      })),
     };
   }, [transactions, categories, cards, accounts, goals, settings.currency, period]);
 
