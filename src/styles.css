@@ -5,9 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Cofri — design system
- * Editorial retro-modern: cream paper, wine ink, terracotta / sage / gold accents.
- * Serif display (DM Serif Display) + premium sans (Manrope).
+ * Cofri — clube financeiro artesanal
+ * Warm linen, pastel stickers, organic labels and rounded editorial type.
  */
 
 @theme inline {
@@ -19,8 +18,8 @@
   --radius-3xl: calc(var(--radius) + 22px);
   --radius-4xl: calc(var(--radius) + 34px);
 
-  --font-display: "DM Serif Display", Georgia, serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
   --font-hand: "Caveat", cursive;
 
   --color-background: var(--background);
@@ -31,6 +30,8 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-action: var(--action);
+  --color-action-foreground: var(--action-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -44,17 +45,27 @@
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
 
-  --color-cream: var(--cream);
-  --color-paper: var(--paper);
-  --color-wine: var(--wine);
-  --color-blush: var(--blush);
-  --color-terracotta: var(--terracotta);
-  --color-sage: var(--sage);
-  --color-gold: var(--gold);
-  --color-ink: var(--ink);
+  --color-warm-linen: var(--warm-linen);
+  --color-soft-blush: var(--soft-blush);
+  --color-burnt-rose: var(--burnt-rose);
+  --color-fiery-terracotta: var(--fiery-terracotta);
+  --color-lavender-pink: var(--lavender-pink);
+  --color-pale-blue: var(--pale-blue);
+  --color-lime-cream: var(--lime-cream);
+  --color-dark-khaki: var(--dark-khaki);
   --color-income: var(--income);
   --color-expense: var(--expense);
-  --color-lilac: var(--lilac);
+
+  /* Legacy semantic aliases kept so existing components share the new theme. */
+  --color-cream: var(--warm-linen);
+  --color-paper: var(--card);
+  --color-wine: var(--burnt-rose);
+  --color-blush: var(--soft-blush);
+  --color-terracotta: var(--fiery-terracotta);
+  --color-sage: var(--lime-cream);
+  --color-gold: var(--lime-cream);
+  --color-ink: var(--dark-khaki);
+  --color-lilac: var(--lavender-pink);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -63,103 +74,101 @@
   --color-chart-5: var(--chart-5);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-primary: var(--action);
+  --color-sidebar-primary-foreground: var(--action-foreground);
+  --color-sidebar-accent: var(--soft-blush);
+  --color-sidebar-accent-foreground: var(--dark-khaki);
   --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-ring: var(--ring);
 }
 
 :root {
   --radius: 1rem;
 
-  --cream: oklch(0.973 0.014 85);
-  --paper: oklch(0.988 0.008 90);
-  --wine: oklch(0.33 0.12 15);
-  --blush: oklch(0.9 0.045 15);
-  --terracotta: oklch(0.66 0.13 42);
-  --sage: oklch(0.68 0.06 150);
-  --gold: oklch(0.82 0.1 85);
-  --ink: oklch(0.28 0.06 20);
-  --lilac: oklch(0.83 0.07 290);
-  --income: oklch(0.55 0.1 155);
-  --expense: oklch(0.53 0.16 30);
+  --warm-linen: oklch(0.9623 0.0212 51.53);
+  --soft-blush: oklch(0.9172 0.0425 17.95);
+  --burnt-rose: oklch(0.4591 0.1419 13.41);
+  --fiery-terracotta: oklch(0.6578 0.1827 35.88);
+  --lavender-pink: oklch(0.8856 0.0757 335.46);
+  --pale-blue: oklch(0.9013 0.0431 246.15);
+  --lime-cream: oklch(0.9394 0.1374 116.69);
+  --dark-khaki: oklch(0.3742 0.0414 96.74);
+  --warm-white: oklch(0.9881 0.0067 53.45);
+  --income: oklch(0.4806 0.0948 119.13);
+  --expense: var(--burnt-rose);
 
-  --background: var(--cream);
-  --foreground: var(--ink);
-  --card: var(--paper);
-  --card-foreground: var(--ink);
-  --popover: var(--paper);
-  --popover-foreground: var(--ink);
-  --primary: var(--wine);
-  --primary-foreground: oklch(0.985 0.01 85);
-  --secondary: oklch(0.945 0.02 60);
-  --secondary-foreground: var(--wine);
-  --muted: oklch(0.95 0.015 70);
-  --muted-foreground: oklch(0.52 0.03 30);
-  --accent: var(--blush);
-  --accent-foreground: var(--wine);
-  --destructive: var(--expense);
-  --destructive-foreground: oklch(0.985 0.01 85);
-  --border: oklch(0.89 0.02 60);
-  --input: oklch(0.89 0.02 60);
-  --ring: var(--terracotta);
+  --background: var(--warm-linen);
+  --foreground: var(--dark-khaki);
+  --card: var(--warm-white);
+  --card-foreground: var(--dark-khaki);
+  --popover: var(--warm-white);
+  --popover-foreground: var(--dark-khaki);
+  --primary: var(--burnt-rose);
+  --primary-foreground: oklch(0.9881 0.0067 53.45);
+  --action: var(--fiery-terracotta);
+  --action-foreground: oklch(0.9881 0.0067 53.45);
+  --secondary: var(--soft-blush);
+  --secondary-foreground: var(--dark-khaki);
+  --muted: color-mix(in oklab, var(--soft-blush) 48%, var(--warm-linen));
+  --muted-foreground: color-mix(in oklab, var(--dark-khaki) 76%, var(--warm-linen));
+  --accent: var(--lavender-pink);
+  --accent-foreground: var(--dark-khaki);
+  --destructive: var(--burnt-rose);
+  --destructive-foreground: var(--warm-white);
+  --border: color-mix(in oklab, var(--dark-khaki) 18%, var(--warm-linen));
+  --input: color-mix(in oklab, var(--dark-khaki) 24%, var(--warm-linen));
+  --ring: var(--fiery-terracotta);
 
-  --chart-1: oklch(0.66 0.13 42);
-  --chart-2: oklch(0.68 0.06 150);
-  --chart-3: oklch(0.55 0.14 15);
-  --chart-4: oklch(0.82 0.1 85);
-  --chart-5: oklch(0.75 0.08 290);
+  --chart-1: var(--fiery-terracotta);
+  --chart-2: var(--income);
+  --chart-3: var(--burnt-rose);
+  --chart-4: var(--lime-cream);
+  --chart-5: var(--lavender-pink);
 
-  --sidebar: oklch(0.96 0.02 60);
-  --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--wine);
-  --sidebar-primary-foreground: oklch(0.985 0.01 85);
-  --sidebar-accent: var(--blush);
-  --sidebar-accent-foreground: var(--wine);
-  --sidebar-border: oklch(0.89 0.02 60);
-  --sidebar-ring: var(--terracotta);
+  --sidebar: var(--warm-linen);
+  --sidebar-foreground: var(--dark-khaki);
+  --sidebar-border: color-mix(in oklab, var(--dark-khaki) 16%, var(--warm-linen));
 
-  --shadow-soft: 0 2px 0 0 color-mix(in oklab, var(--wine) 10%, transparent),
-    0 18px 40px -24px color-mix(in oklab, var(--wine) 45%, transparent);
-  --shadow-lift: 0 4px 0 0 color-mix(in oklab, var(--wine) 14%, transparent),
-    0 30px 60px -28px color-mix(in oklab, var(--wine) 55%, transparent);
-  --grid-line: color-mix(in oklab, var(--terracotta) 16%, transparent);
+  --shadow-soft: 0 3px 0 color-mix(in oklab, var(--burnt-rose) 10%, transparent),
+    0 18px 36px -26px color-mix(in oklab, var(--dark-khaki) 42%, transparent);
+  --shadow-lift: 0 5px 0 color-mix(in oklab, var(--burnt-rose) 14%, transparent),
+    0 28px 52px -28px color-mix(in oklab, var(--dark-khaki) 46%, transparent);
+  --grid-line: color-mix(in oklab, var(--soft-blush) 80%, transparent);
 }
 
 .dark {
-  --cream: oklch(0.22 0.03 25);
-  --paper: oklch(0.26 0.03 25);
-  --wine: oklch(0.72 0.11 18);
-  --blush: oklch(0.36 0.05 15);
-  --ink: oklch(0.95 0.01 85);
-  --income: oklch(0.72 0.11 155);
-  --expense: oklch(0.68 0.14 30);
+  --warm-linen: oklch(0.25 0.025 82);
+  --soft-blush: oklch(0.34 0.04 25);
+  --burnt-rose: oklch(0.76 0.1 10);
+  --fiery-terracotta: oklch(0.7 0.16 36);
+  --lavender-pink: oklch(0.43 0.055 335);
+  --pale-blue: oklch(0.42 0.045 246);
+  --lime-cream: oklch(0.54 0.08 116);
+  --dark-khaki: oklch(0.94 0.018 80);
+  --warm-white: oklch(0.3 0.025 65);
+  --income: oklch(0.83 0.12 117);
+  --expense: oklch(0.76 0.12 35);
 
-  --background: var(--cream);
-  --foreground: var(--ink);
-  --card: var(--paper);
-  --card-foreground: var(--ink);
-  --popover: var(--paper);
-  --popover-foreground: var(--ink);
-  --primary: var(--wine);
-  --primary-foreground: oklch(0.2 0.03 25);
-  --secondary: oklch(0.3 0.03 30);
-  --secondary-foreground: var(--ink);
-  --muted: oklch(0.3 0.02 30);
-  --muted-foreground: oklch(0.75 0.02 60);
-  --accent: oklch(0.34 0.05 15);
-  --accent-foreground: var(--ink);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
-
-  --sidebar: oklch(0.24 0.03 25);
-  --sidebar-foreground: var(--ink);
-  --sidebar-accent: oklch(0.32 0.04 15);
-  --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: oklch(1 0 0 / 12%);
-  --grid-line: color-mix(in oklab, var(--gold) 10%, transparent);
+  --background: var(--warm-linen);
+  --foreground: var(--dark-khaki);
+  --card: var(--warm-white);
+  --card-foreground: var(--dark-khaki);
+  --popover: var(--warm-white);
+  --popover-foreground: var(--dark-khaki);
+  --primary: var(--burnt-rose);
+  --primary-foreground: oklch(0.25 0.025 82);
+  --action: var(--fiery-terracotta);
+  --action-foreground: oklch(0.25 0.025 82);
+  --secondary: var(--soft-blush);
+  --secondary-foreground: var(--dark-khaki);
+  --muted: oklch(0.34 0.025 60);
+  --muted-foreground: oklch(0.79 0.025 75);
+  --accent: var(--lavender-pink);
+  --accent-foreground: var(--dark-khaki);
+  --border: oklch(0.94 0.018 80 / 16%);
+  --input: oklch(0.94 0.018 80 / 22%);
+  --sidebar: oklch(0.23 0.025 82);
+  --sidebar-border: oklch(0.94 0.018 80 / 14%);
 }
 
 @layer base {
@@ -178,40 +187,47 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .lucide {
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  ::selection {
+    background: var(--lime-cream);
+    color: oklch(0.3742 0.0414 96.74);
   }
 }
 
-/* --- Surfaces --------------------------------------------------------- */
+/* --- Handmade surfaces ------------------------------------------------ */
 
 @utility paper-grid {
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-size: 26px 26px;
 }
 
 @utility paper-texture {
   position: relative;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.35;
-    background-image: radial-gradient(
-      color-mix(in oklab, var(--wine) 12%, transparent) 0.5px,
-      transparent 0.5px
-    );
-    background-size: 4px 4px;
-  }
 }
 
 @utility card-soft {
   background-color: var(--color-card);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-2xl);
+  border: 1px solid color-mix(in oklab, var(--dark-khaki) 15%, transparent);
+  border-radius: 30px 34px 28px 32px;
   box-shadow: var(--shadow-soft);
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
@@ -220,24 +236,58 @@
 
 @utility card-hover {
   &:hover {
-    transform: translateY(-4px);
+    transform: translateY(-4px) rotate(-0.25deg);
     box-shadow: var(--shadow-lift);
   }
 }
 
 @utility sticker {
-  border-radius: 999px;
-  box-shadow: var(--shadow-soft);
+  border-radius: 15px 18px 14px 17px;
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--burnt-rose) 22%, transparent);
   transition:
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.25s ease;
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease;
   &:hover {
-    transform: translateY(-2px) rotate(-2deg) scale(1.03);
-    box-shadow: var(--shadow-lift);
+    transform: translateY(-2px) rotate(-1deg);
+    box-shadow: 0 5px 0 color-mix(in oklab, var(--burnt-rose) 20%, transparent);
   }
   &:active {
-    transform: translateY(0) scale(0.98);
+    transform: translateY(1px) scale(0.985);
+    box-shadow: 0 1px 0 color-mix(in oklab, var(--burnt-rose) 20%, transparent);
   }
+}
+
+@utility eyebrow {
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--dark-khaki);
+}
+
+@utility tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid color-mix(in oklab, var(--dark-khaki) 16%, transparent);
+  border-radius: 46% 54% 48% 52% / 18% 22% 20% 24%;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility stitch-border {
+  outline: 1px dashed color-mix(in oklab, var(--dark-khaki) 30%, transparent);
+  outline-offset: -7px;
+}
+
+@utility tape-strip {
+  background-color: color-mix(in oklab, var(--lime-cream) 76%, transparent);
+  clip-path: polygon(2% 8%, 98% 0, 100% 88%, 4% 100%, 0 72%);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--dark-khaki) 8%, transparent);
 }
 
 @utility scallop-top {
@@ -246,74 +296,124 @@
   background-repeat: repeat-x;
 }
 
-@utility eyebrow {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: color-mix(in oklab, var(--foreground) 60%, transparent);
-}
-
-@utility doodle {
-  position: absolute;
-  pointer-events: none;
-  user-select: none;
-  opacity: 0.5;
-  animation: float-doodle 7s ease-in-out infinite;
-}
-
-@keyframes float-doodle {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-4deg);
-  }
-  50% {
-    transform: translateY(-8px) rotate(5deg);
-  }
-}
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@utility rise-in {
-  animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* --- Editorial pattern surfaces (candy-shop reference) ----------------- */
-
-@utility stripes-blush {
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--blush) 0 26px,
-    var(--paper) 26px 52px
-  );
-}
-
 @utility scallop-dots {
   background-image: radial-gradient(circle at 12px 12px, var(--card) 11px, transparent 12px);
   background-size: 30px 24px;
   background-repeat: repeat-x;
 }
 
-@utility checker-band {
-  background-image:
-    linear-gradient(45deg, var(--blush) 25%, transparent 25% 75%, var(--blush) 75%),
-    linear-gradient(45deg, var(--blush) 25%, transparent 25% 75%, var(--blush) 75%);
-  background-size: 20px 20px;
-  background-position: 0 0, 10px 10px;
-  background-color: color-mix(in oklab, var(--terracotta) 55%, var(--paper));
+@utility grid-frame {
+  border: 1px solid color-mix(in oklab, var(--dark-khaki) 18%, transparent);
 }
 
-@utility grid-frame {
-  border: 1px solid color-mix(in oklab, var(--wine) 45%, transparent);
+/* Decorative patterns: use on strips and empty areas, never behind data. */
+@utility pattern-checker {
+  background-color: var(--soft-blush);
+  background-image:
+    linear-gradient(45deg, var(--fiery-terracotta) 25%, transparent 25% 75%, var(--fiery-terracotta) 75%),
+    linear-gradient(45deg, var(--fiery-terracotta) 25%, transparent 25% 75%, var(--fiery-terracotta) 75%);
+  background-size: 38px 38px;
+  background-position: 0 0, 19px 19px;
+}
+
+@utility pattern-vichy {
+  background-color: var(--warm-linen);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 13px, color-mix(in oklab, var(--pale-blue) 72%, transparent) 13px 15px),
+    repeating-linear-gradient(90deg, transparent 0 13px, color-mix(in oklab, var(--pale-blue) 72%, transparent) 13px 15px);
+}
+
+@utility pattern-stripes {
+  background-color: var(--warm-linen);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--lavender-pink) 0 26px,
+    var(--warm-linen) 26px 52px
+  );
+}
+
+@utility stripes-blush {
+  background-color: var(--warm-linen);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--lavender-pink) 0 34px,
+    var(--warm-linen) 34px 68px
+  );
+}
+
+@utility pattern-grid-soft {
+  background-color: var(--warm-linen);
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--soft-blush) 85%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--soft-blush) 85%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@utility flower-stamp {
+  clip-path: polygon(50% 0%, 63% 10%, 79% 5%, 86% 21%, 100% 29%, 94% 47%, 100% 64%, 84% 73%, 79% 91%, 61% 88%, 47% 100%, 34% 87%, 16% 93%, 11% 75%, 0% 64%, 7% 47%, 0% 30%, 16% 21%, 22% 4%, 39% 10%);
+}
+
+/* --- Shared thin-line sticker icons ----------------------------------- */
+
+.craft-icon {
+  --craft-swatch: var(--lavender-pink);
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--dark-khaki);
+  isolation: isolate;
+}
+
+.craft-icon::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  z-index: 0;
+  background: var(--craft-swatch);
+  border-radius: 45% 55% 52% 48% / 52% 43% 57% 48%;
+  transform: translate(3px, 3px) rotate(-8deg);
+}
+
+.craft-icon-pink { --craft-swatch: var(--lavender-pink); }
+.craft-icon-blue { --craft-swatch: var(--pale-blue); }
+.craft-icon-lime { --craft-swatch: var(--lime-cream); }
+.craft-icon-blush { --craft-swatch: var(--soft-blush); }
+.craft-icon-terracotta { --craft-swatch: var(--fiery-terracotta); }
+.craft-icon-xs { width: 28px; height: 28px; }
+.craft-icon-xs > svg { width: 14px; height: 14px; }
+.craft-icon-sm { width: 34px; height: 34px; }
+.craft-icon-sm > svg { width: 17px; height: 17px; }
+.craft-icon-md { width: 42px; height: 42px; }
+.craft-icon-md > svg { width: 21px; height: 21px; }
+.craft-icon-lg { width: 52px; height: 52px; }
+.craft-icon-lg > svg { width: 26px; height: 26px; }
+.craft-icon-xl { width: 64px; height: 64px; }
+.craft-icon-xl > svg { width: 32px; height: 32px; }
+
+/* --- Motion ------------------------------------------------------------ */
+
+@utility doodle {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.62;
+  animation: float-doodle 7s ease-in-out infinite;
+}
+
+@keyframes float-doodle {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-7px) rotate(4deg); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@utility rise-in {
+  animation: rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* --- Celebration & micro-interaction FX ------------------------------- */
@@ -333,17 +433,9 @@
 }
 
 @keyframes cofri-fall {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.6);
-  }
-  12% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)) scale(1);
-  }
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) scale(0.6); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)) scale(1); }
 }
 
 .cofri-check {
@@ -356,7 +448,7 @@
   align-items: center;
   gap: 0.6rem;
   padding: 1.5rem 2rem;
-  border-radius: 1.75rem;
+  border-radius: 30px 34px 28px 32px;
   background: var(--card);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-lift);
@@ -379,7 +471,7 @@
 
 .cofri-check-ring {
   stroke: color-mix(in oklab, var(--income) 55%, transparent);
-  stroke-width: 3;
+  stroke-width: 2;
   stroke-dasharray: 145;
   stroke-dashoffset: 145;
   animation: cofri-draw 0.5s ease-out forwards;
@@ -387,27 +479,17 @@
 
 .cofri-check-mark {
   stroke: var(--income);
-  stroke-width: 4;
+  stroke-width: 3;
   stroke-dasharray: 40;
   stroke-dashoffset: 40;
   animation: cofri-draw 0.4s 0.28s ease-out forwards;
 }
 
-@keyframes cofri-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
+@keyframes cofri-draw { to { stroke-dashoffset: 0; } }
 
 @keyframes cofri-pop {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -46%) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
+  from { opacity: 0; transform: translate(-50%, -46%) scale(0.9); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
 .cofri-spark {
@@ -419,29 +501,17 @@
 }
 
 @keyframes cofri-spark {
-  from {
-    opacity: 1;
-    transform: translate(0, 0) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translate(var(--dx), var(--dy)) scale(0.2);
-  }
+  from { opacity: 1; transform: translate(0, 0) scale(1); }
+  to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
 }
 
 @keyframes cofri-pop-in {
-  from {
-    opacity: 0;
-    transform: scale(0.94) translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+  from { opacity: 0; transform: scale(0.96) translateY(5px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 @utility pop-in {
-  animation: cofri-pop-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cofri-pop-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @utility soft-pulse {
@@ -449,11 +519,15 @@
 }
 
 @keyframes cofri-soft-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.12);
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -1,4 +1,5 @@
 import type { FinanceData } from "./types";
+import { CRAFT_COLORS } from "./colors";
 
 const today = new Date();
 const y = today.getFullYear();
@@ -8,35 +9,32 @@ const pm = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart
 const day = (d: number) => `${y}-${m}-${String(d).padStart(2, "0")}`;
 
 export const CATEGORY_PALETTE = [
-  "#B4472F",
-  "#8A9A5B",
-  "#7C1F2E",
-  "#D9A441",
-  "#C98BA0",
-  "#9A8CC4",
-  "#5F8A8B",
-  "#C4703E",
-  "#6B7A8F",
-  "#A8654B",
+  CRAFT_COLORS.fieryTerracotta,
+  CRAFT_COLORS.income,
+  CRAFT_COLORS.burntRose,
+  CRAFT_COLORS.limeCream,
+  CRAFT_COLORS.lavenderPink,
+  CRAFT_COLORS.paleBlue,
+  CRAFT_COLORS.softBlush,
 ];
 
 export const seedData: FinanceData = {
   categories: [
-    { id: "c1", name: "Mercado", icon: "cart", color: "#B4472F", description: "Compras do mês" },
-    { id: "c2", name: "Restaurante", icon: "utensils", color: "#C4703E" },
-    { id: "c3", name: "Casa", icon: "home", color: "#8A9A5B" },
-    { id: "c4", name: "Transporte", icon: "car", color: "#6B7A8F" },
-    { id: "c5", name: "Saúde", icon: "stethoscope", color: "#C98BA0" },
-    { id: "c6", name: "Lazer", icon: "film", color: "#9A8CC4" },
-    { id: "c7", name: "Viagem", icon: "plane", color: "#5F8A8B" },
-    { id: "c8", name: "Assinaturas", icon: "streaming", color: "#A8654B" },
-    { id: "c9", name: "Salário", icon: "salary", color: "#8A9A5B", type: "income" },
-    { id: "c10", name: "Freelance", icon: "laptop", color: "#D9A441", type: "income" },
-    { id: "c11", name: "Investimentos", icon: "invest", color: "#7C1F2E" },
-    { id: "c12", name: "Pet", icon: "paw", color: "#C98BA0" },
-    { id: "c13", name: "Academia", icon: "dumbbell", color: "#5F8A8B" },
-    { id: "c14", name: "Beleza", icon: "scissors", color: "#C98BA0" },
-    { id: "c15", name: "Estudos", icon: "graduation", color: "#9A8CC4" },
+    { id: "c1", name: "Mercado", icon: "cart", color: CRAFT_COLORS.fieryTerracotta, description: "Compras do mês" },
+    { id: "c2", name: "Restaurante", icon: "utensils", color: CRAFT_COLORS.softBlush },
+    { id: "c3", name: "Casa", icon: "home", color: CRAFT_COLORS.limeCream },
+    { id: "c4", name: "Transporte", icon: "car", color: CRAFT_COLORS.paleBlue },
+    { id: "c5", name: "Saúde", icon: "stethoscope", color: CRAFT_COLORS.lavenderPink },
+    { id: "c6", name: "Lazer", icon: "film", color: CRAFT_COLORS.paleBlue },
+    { id: "c7", name: "Viagem", icon: "plane", color: CRAFT_COLORS.lavenderPink },
+    { id: "c8", name: "Assinaturas", icon: "streaming", color: CRAFT_COLORS.softBlush },
+    { id: "c9", name: "Salário", icon: "salary", color: CRAFT_COLORS.income, type: "income" },
+    { id: "c10", name: "Freelance", icon: "laptop", color: CRAFT_COLORS.limeCream, type: "income" },
+    { id: "c11", name: "Investimentos", icon: "invest", color: CRAFT_COLORS.burntRose },
+    { id: "c12", name: "Pet", icon: "paw", color: CRAFT_COLORS.lavenderPink },
+    { id: "c13", name: "Academia", icon: "dumbbell", color: CRAFT_COLORS.paleBlue },
+    { id: "c14", name: "Beleza", icon: "scissors", color: CRAFT_COLORS.lavenderPink },
+    { id: "c15", name: "Estudos", icon: "graduation", color: CRAFT_COLORS.paleBlue },
   ],
   accounts: [
     { id: "a1", name: "Conta Corrente", bank: "Nubank", balance: 8420.5 },
@@ -51,7 +49,7 @@ export const seedData: FinanceData = {
       limit: 6000,
       dueDay: 10,
       bestDay: 3,
-      color: "#7C1F2E",
+      color: CRAFT_COLORS.burntRose,
       brand: "Mastercard",
     },
     {
@@ -62,7 +60,7 @@ export const seedData: FinanceData = {
       limit: 3500,
       dueDay: 20,
       bestDay: 12,
-      color: "#C4703E",
+      color: CRAFT_COLORS.fieryTerracotta,
       brand: "Visa",
     },
   ],

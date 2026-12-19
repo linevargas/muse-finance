@@ -11,6 +11,8 @@ import {
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { CofriChat } from "@/components/CofriChat";
 import { AppShell } from "@/components/AppShell";
+import { CraftIcon } from "@/components/CraftIcon";
+import { craftColor, CRAFT_COLORS } from "@/lib/finance/colors";
 import { CountUp, ProgressLine } from "@/components/Motion";
 import { MonthPicker, keyOf } from "@/components/MonthPicker";
 import { useFinance, useMonthSummary } from "@/lib/finance/store";
@@ -29,7 +31,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Cofri — Planejamento financeiro pessoal" },
       {
         property: "og:description",
-        content: "Dashboard, metas, calendário e relatórios com identidade visual única.",
+        content: "Dashboard, metas e relatórios com uma identidade artesanal e acolhedora.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -60,7 +62,7 @@ function Dashboard() {
     return [...map.entries()]
       .map(([id, value]) => {
         const cat = categories.find((c) => c.id === id);
-        return { name: cat?.name ?? "Outros", value, color: cat?.color ?? "#B4472F", icon: cat?.icon };
+        return { name: cat?.name ?? "Outros", value, color: craftColor(cat?.color), icon: cat?.icon };
       })
       .sort((a, b) => b.value - a.value);
   }, [cur.inMonth, categories]);
@@ -74,6 +76,8 @@ function Dashboard() {
       icon: ArrowUpRight,
       color: "var(--income)",
       change: delta(cur.income, prev.income),
+      tone: "lime" as const,
+      surface: "bg-lime-cream/35",
     },
     {
       label: "Despesas",
@@ -81,6 +85,8 @@ function Dashboard() {
       icon: ArrowDownRight,
       color: "var(--expense)",
       change: delta(cur.expense, prev.expense),
+      tone: "pink" as const,
+      surface: "bg-soft-blush/70",
     },
     {
       label: "Saldo do período",
@@ -88,6 +94,8 @@ function Dashboard() {
       icon: Wallet,
       color: "var(--primary)",
       change: delta(cur.balance, prev.balance),
+      tone: "blue" as const,
+      surface: "bg-pale-blue/45",
     },
   ];
 
@@ -129,17 +137,12 @@ function Dashboard() {
         {stats.map((s, i) => (
           <article
             key={s.label}
-            className="card-soft card-hover relative overflow-hidden p-6"
+            className={`card-soft card-hover relative overflow-hidden p-6 ${s.surface}`}
             style={{ animationDelay: `${i * 80}ms` }}
           >
             <div className="flex items-start justify-between">
               <p className="eyebrow">{s.label}</p>
-              <span
-                className="flex size-10 items-center justify-center rounded-full"
-                style={{ backgroundColor: `color-mix(in oklab, ${s.color} 18%, transparent)` }}
-              >
-                <s.icon className="size-5" style={{ color: s.color }} />
-              </span>
+              <CraftIcon icon={s.icon} tone={s.tone} size="lg" />
             </div>
             <p className="mt-4 font-display text-4xl" style={{ color: s.color }}>
               <CountUp value={s.value} format={fmt} />
@@ -166,7 +169,7 @@ function Dashboard() {
               Como {MONTHS[period.m].toLowerCase()} está se desenhando
             </h2>
           </div>
-          <p className="font-hand text-xl text-terracotta">seguindo o plano ✦</p>
+          <p className="font-hand text-2xl text-action">seguindo o plano</p>
         </div>
         <div className="mt-5 flex h-4 w-full overflow-hidden rounded-full bg-muted">
           <div
@@ -231,12 +234,7 @@ function Dashboard() {
               const Icon = getIcon(c.icon);
               return (
                 <li key={c.name} className="flex items-center gap-3">
-                  <span
-                    className="flex size-8 shrink-0 items-center justify-center rounded-full"
-                    style={{ backgroundColor: `${c.color}22`, color: c.color }}
-                  >
-                    <Icon className="size-4" />
-                  </span>
+                  <CraftIcon icon={Icon} swatch={c.color} size="md" />
                   <div className="min-w-0 flex-1">
                     <div className="flex justify-between text-sm font-semibold">
                       <span className="truncate">{c.name}</span>
@@ -263,14 +261,7 @@ function Dashboard() {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           {/* Cartão do assistente */}
           <div className="relative mx-auto w-full max-w-[430px]">
-            <span
-              aria-hidden
-              className="absolute -top-4 left-6 h-10 w-28 rotate-[-6deg] rounded-[3px] opacity-80"
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(45deg, var(--blush) 0 6px, var(--paper) 6px 12px)",
-              }}
-            />
+            <span aria-hidden className="tape-strip absolute -top-4 left-6 h-10 w-28 rotate-[-6deg] opacity-90" />
             <span className="absolute -top-6 right-0 z-10 flex size-[74px] rotate-[8deg] flex-col items-center justify-center rounded-full border-2 border-dashed border-gold bg-primary text-center font-display text-sm leading-tight text-primary-foreground">
               cofri
               <br />

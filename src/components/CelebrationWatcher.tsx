@@ -21,7 +21,7 @@ export function CelebrationWatcher() {
       addFlag("goalDone", g.id);
       fireConfetti();
       toast.success(`Meta "${g.name}" conquistada!`, {
-        description: "Você chegou aos 100%. Hora de comemorar (com moderação) ✦",
+        description: "Você chegou aos 100%. Hora de comemorar com moderação.",
       });
     });
   }, [goals]);

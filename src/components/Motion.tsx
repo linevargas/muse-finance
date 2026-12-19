@@ -40,7 +40,7 @@ export function ProgressLine({ value, color }: { value: number; color?: string }
     <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted">
       <div
         className="h-full rounded-full transition-[width] duration-[900ms] ease-out"
-        style={{ width: `${w}%`, backgroundColor: color ?? "var(--primary)" }}
+        style={{ width: `${w}%`, backgroundColor: color ?? "var(--action)" }}
       />
     </div>
   );
