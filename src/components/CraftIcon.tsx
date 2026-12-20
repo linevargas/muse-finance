@@ -24,7 +24,7 @@ export function CraftIcon({
     <span
       aria-hidden="true"
       className={cn("craft-icon", `craft-icon-${tone}`, `craft-icon-${size}`, className)}
-      style={swatch ? ({ "--craft-swatch": swatch } as CSSProperties) : undefined}
+      style={swatch ? ({ "--craft-swatch": `color-mix(in oklab, ${swatch} 42%, var(--card))` } as CSSProperties) : undefined}
     >
       <Icon strokeWidth={1.5} className={cn("relative z-10", iconClassName)} />
     </span>

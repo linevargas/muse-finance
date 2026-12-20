@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, Bell, CalendarClock, CreditCard, PiggyBank, Sparkles } from "lucide-react";
+import { CraftIcon } from "./CraftIcon";
 import { useFinance } from "@/lib/finance/store";
 import { formatCurrency, formatDate, monthKey } from "@/lib/finance/format";
 import { invoiceItems, invoiceTotal, isInvoicePaid, dueDateOf } from "@/lib/finance/cards";
@@ -134,7 +135,7 @@ export function NotificationBell() {
         aria-label="Notificações"
         className="relative flex size-11 items-center justify-center rounded-full border border-primary/25 bg-card text-primary shadow-[var(--shadow-soft)] transition-transform duration-200 hover:-translate-y-0.5"
       >
-        <Bell className={`size-5 ${unread.length ? "soft-pulse" : ""}`} />
+        <CraftIcon icon={Bell} size="sm" tone="lime" className={unread.length ? "soft-pulse" : ""} />
         {unread.length > 0 && (
           <span className="absolute -top-1 -right-1 flex min-w-5 items-center justify-center rounded-full bg-expense px-1.5 text-[10px] font-bold text-primary-foreground">
             {unread.length}
@@ -166,7 +167,7 @@ export function NotificationBell() {
                 <span
                   className={`flex size-9 shrink-0 items-center justify-center rounded-full ${toneClass[n.tone]}`}
                 >
-                  <n.icon className="size-4" />
+                  <CraftIcon icon={n.icon} size="sm" tone={n.tone === "good" ? "lime" : "blue"} />
                 </span>
                 <div className="min-w-0">
                   <p className="text-sm font-bold">{n.title}</p>
@@ -176,7 +177,7 @@ export function NotificationBell() {
             ))}
             {notes.length === 0 && (
               <p className="px-3 py-8 text-center text-sm text-muted-foreground">
-                Tudo em dia por aqui. Respire fundo ✦
+                Tudo em dia por aqui. Respire fundo.
               </p>
             )}
           </div>

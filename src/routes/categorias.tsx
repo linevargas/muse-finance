@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { CraftIcon } from "@/components/CraftIcon";
+import { craftColor, CRAFT_COLORS } from "@/lib/finance/colors";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -21,6 +23,8 @@ export const Route = createFileRoute("/categorias")({
       },
       { property: "og:title", content: "Categorias — Cofri" },
       { property: "og:description", content: "Mais de 30 ícones para organizar seu dinheiro." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CategoriesPage,
@@ -49,7 +53,7 @@ function CategoriesPage() {
             setForm(empty);
             setOpen(true);
           }}
-          className="sticker flex items-center gap-2 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground uppercase"
+          className="sticker flex items-center gap-2 bg-action px-5 py-3 text-sm font-bold text-action-foreground uppercase"
         >
           <Plus className="size-4" /> Nova categoria
         </button>
@@ -60,15 +64,10 @@ function CategoriesPage() {
           const Icon = getIcon(c.icon);
           const count = transactions.filter((t) => t.categoryId === c.id).length;
           return (
-            <article key={c.id} className="card-soft card-hover group p-5">
+            <article key={c.id} className="card-soft card-hover group bg-soft-blush/35 p-4">
               <div className="flex items-start justify-between">
-                <span
-                  className="flex size-12 items-center justify-center rounded-2xl"
-                  style={{ backgroundColor: `${c.color}22`, color: c.color }}
-                >
-                  <Icon className="size-6" />
-                </span>
-                <div className="flex gap-1 opacity-0 transition-opacity group-hover:opacity-100">
+                <CraftIcon icon={Icon} swatch={craftColor(c.color)} size="lg" />
+                <div className="flex gap-1 opacity-100 transition-opacity">
                   <button
                     className="rounded-full p-2 hover:bg-accent"
                     onClick={() => {
@@ -88,7 +87,7 @@ function CategoriesPage() {
                   </button>
                 </div>
               </div>
-              <h2 className="mt-3 text-2xl text-primary">{c.name}</h2>
+              <h2 className="mt-3 text-xl text-primary">{c.name}</h2>
               <p className="text-sm text-muted-foreground">
                 {c.description || `${count} lançamento${count === 1 ? "" : "s"}`}
               </p>
@@ -101,7 +100,7 @@ function CategoriesPage() {
         <DialogContent className="max-h-[90vh] overflow-y-auto rounded-3xl bg-card sm:max-w-[520px]">
           <DialogHeader className="text-left">
             <p className="eyebrow">{form.id ? "Editar categoria" : "Nova categoria"}</p>
-            <DialogTitle className="font-display text-3xl font-normal text-primary">
+            <DialogTitle className="font-display text-3xl font-bold text-primary">
               Dê identidade ao seu gasto
             </DialogTitle>
           </DialogHeader>
@@ -163,7 +162,7 @@ function CategoriesPage() {
                       }`}
                       aria-label={key}
                     >
-                      <Icon className="size-4" />
+                      <CraftIcon icon={Icon} size="xs" tone="blue" />
                     </button>
                   );
                 })}
@@ -171,7 +170,7 @@ function CategoriesPage() {
             </div>
             <button
               type="submit"
-              className="sticker w-full bg-primary px-4 py-3 text-sm font-bold text-primary-foreground uppercase"
+              className="sticker w-full bg-action px-4 py-3 text-sm font-bold text-action-foreground uppercase"
             >
               Salvar categoria
             </button>

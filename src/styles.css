@@ -96,6 +96,15 @@
   --warm-white: oklch(0.9881 0.0067 53.45);
   --income: oklch(0.4806 0.0948 119.13);
   --expense: var(--burnt-rose);
+  --cream: var(--warm-linen);
+  --paper: var(--card);
+  --wine: var(--burnt-rose);
+  --blush: var(--soft-blush);
+  --terracotta: var(--fiery-terracotta);
+  --sage: var(--lime-cream);
+  --gold: var(--lime-cream);
+  --ink: var(--dark-khaki);
+  --lilac: var(--lavender-pink);
 
   --background: var(--warm-linen);
   --foreground: var(--dark-khaki);
@@ -531,3 +540,7 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Stable editorial numerals and readable labels throughout the app. */
+.font-display { font-weight: 700; font-variant-numeric: lining-nums; }
+label.eyebrow { font-size: 0.69rem; font-weight: 700; letter-spacing: 0.15em; }

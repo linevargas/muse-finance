@@ -161,7 +161,7 @@ function Dashboard() {
       </div>
 
       {/* Progresso financeiro */}
-      <section className="card-soft mt-6 p-6">
+      <section className="card-soft stitch-border mt-6 bg-soft-blush/45 p-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="eyebrow">Progresso financeiro</p>
@@ -257,20 +257,19 @@ function Dashboard() {
       </section>
 
       {/* Faixa listrada — assistente Cofri + metas */}
-      <section className="stripes-blush relative mt-8 overflow-hidden rounded-[2rem] border border-primary/20 px-5 py-10 sm:px-10 sm:py-14">
+      <section className="relative mt-8 overflow-hidden rounded-[2rem] border border-dark-khaki/15 bg-soft-blush/45 px-5 py-10 sm:px-10 sm:py-14">
+        <div aria-hidden className="pattern-stripes absolute inset-x-0 top-0 h-7" />
         <div className="grid items-center gap-10 lg:grid-cols-2">
           {/* Cartão do assistente */}
           <div className="relative mx-auto w-full max-w-[430px]">
             <span aria-hidden className="tape-strip absolute -top-4 left-6 h-10 w-28 rotate-[-6deg] opacity-90" />
-            <span className="absolute -top-6 right-0 z-10 flex size-[74px] rotate-[8deg] flex-col items-center justify-center rounded-full border-2 border-dashed border-gold bg-primary text-center font-display text-sm leading-tight text-primary-foreground">
+            <span className="absolute -top-6 right-0 z-10 flex size-[74px] rotate-[8deg] flex-col items-center justify-center flower-stamp bg-lavender-pink text-center font-display text-sm leading-tight text-primary">
               cofri
               <br />
               fin.
             </span>
-            <div className="relative rounded-[1.75rem] border border-primary/15 bg-card p-7 shadow-[var(--shadow-lift)]">
-              <span className="flex size-14 items-center justify-center rounded-full bg-accent/70">
-                <PiggyBank className="size-7 text-primary" />
-              </span>
+            <div className="stitch-border relative rounded-[28px_34px_27px_32px] border border-dark-khaki/15 bg-card p-7 shadow-[var(--shadow-lift)]">
+              <CraftIcon icon={PiggyBank} tone="pink" size="xl" />
               <h2 className="mt-5 font-display text-3xl leading-none text-primary">Cofri</h2>
               <p className="eyebrow mt-2">Seu assistente financeiro</p>
 
@@ -330,8 +329,8 @@ function Dashboard() {
                 {
                   value: String(goals.length),
                   label: "Metas ativas",
-                  bg: "bg-primary",
-                  fg: "text-primary-foreground",
+                  bg: "bg-pale-blue",
+                  fg: "text-primary",
                 },
                 {
                   value: `${goalPct}%`,
@@ -342,7 +341,7 @@ function Dashboard() {
               ].map((pill) => (
                 <div
                   key={pill.label}
-                  className={`card-hover flex min-w-[150px] flex-col items-center justify-center rounded-[999px] px-7 py-5 shadow-[var(--shadow-soft)] ${pill.bg} ${pill.fg}`}
+                  className={`card-hover flex min-w-[150px] flex-col items-center justify-center rounded-[44%_56%_48%_52%/45%_48%_52%_55%] px-7 py-5 shadow-[var(--shadow-soft)] ${pill.bg} ${pill.fg}`}
                 >
                   <span className="font-display text-2xl leading-none">{pill.value}</span>
                   <span className="mt-1.5 text-[0.65rem] font-bold tracking-[0.16em] uppercase opacity-80">

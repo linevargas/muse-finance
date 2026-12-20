@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Copy, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { Copy, Pencil, Plus, Search, Trash2, Wallet } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { CraftIcon } from "@/components/CraftIcon";
+import { craftColor, CRAFT_COLORS } from "@/lib/finance/colors";
 import { TransactionModal } from "@/components/TransactionModal";
 import { useFinance } from "@/lib/finance/store";
 import { formatCurrency, formatDate } from "@/lib/finance/format";
@@ -19,6 +21,8 @@ export const Route = createFileRoute("/transacoes")({
       },
       { property: "og:title", content: "Transações — Cofri" },
       { property: "og:description", content: "Todo o histórico financeiro em uma tabela elegante." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: TransactionsPage,
@@ -70,7 +74,7 @@ function TransactionsPage() {
             setEditing(null);
             setOpen(true);
           }}
-          className="sticker flex items-center gap-2 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground uppercase"
+          className="sticker flex items-center gap-2 bg-action px-5 py-3 text-sm font-bold text-action-foreground uppercase"
         >
           <Plus className="size-4" /> Nova transação
         </button>
@@ -160,16 +164,11 @@ function TransactionsPage() {
                   >
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <span
-                          className="flex size-9 items-center justify-center rounded-full"
-                          style={{ backgroundColor: `${cat?.color}22`, color: cat?.color }}
-                        >
-                          <Icon className="size-4" />
-                        </span>
+                        <CraftIcon icon={Icon} swatch={craftColor(cat?.color)} size="md" />
                         <span className="font-semibold">{t.description}</span>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-muted-foreground">{cat?.name}</td>
+                    <td className="px-4 py-3"><span className="tag-chip bg-pale-blue/45">{cat?.name}</span></td>
                     <td className="px-4 py-3 text-muted-foreground">
                       {card ? `${card.bank} ·${card.last4}` : acc ? acc.bank : "—"}
                     </td>
@@ -196,7 +195,7 @@ function TransactionsPage() {
                       {t.type === "income" ? "+" : "−"} {fmt(t.amount)}
                     </td>
                     <td className="px-4 py-3">
-                      <div className="flex justify-end gap-1 opacity-0 transition-opacity group-hover:opacity-100">
+                      <div className="flex justify-end gap-1 opacity-100 transition-opacity">
                         <button
                           className="rounded-full p-2 hover:bg-accent"
                           onClick={() => {
@@ -229,7 +228,7 @@ function TransactionsPage() {
               {rows.length === 0 && (
                 <tr>
                   <td colSpan={8} className="px-4 py-10 text-center text-muted-foreground">
-                    Nenhum lançamento encontrado com esses filtros.
+                    <div className="flex flex-col items-center gap-3"><CraftIcon icon={Wallet} tone="blue" size="xl" /><span>Nenhum lançamento encontrado com esses filtros.</span></div>
                   </td>
                 </tr>
               )}

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CornerDownLeft, PiggyBank, RotateCcw } from "lucide-react";
+import { CraftIcon } from "./CraftIcon";
 import { useFinance, periodKey } from "@/lib/finance/store";
 import { formatCurrency } from "@/lib/finance/format";
 import { cardUsed } from "@/lib/finance/cards";
@@ -149,7 +150,7 @@ export function CofriChat() {
           <div key={i} className={m.role === "user" ? "flex justify-end" : "flex gap-2"}>
             {m.role === "assistant" && (
               <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-primary">
-                <PiggyBank className="size-3.5" />
+                <CraftIcon icon={PiggyBank} size="xs" tone="pink" />
               </span>
             )}
             <div
@@ -192,7 +193,7 @@ export function CofriChat() {
           type="submit"
           disabled={busy || !input.trim()}
           aria-label="Enviar pergunta"
-          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-40"
+          className="flex size-9 shrink-0 items-center justify-center rounded-[12px_14px_11px_13px] bg-action text-action-foreground transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-40"
         >
           <CornerDownLeft className="size-4" />
         </button>

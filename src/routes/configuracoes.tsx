@@ -18,6 +18,8 @@ export const Route = createFileRoute("/configuracoes")({
       },
       { property: "og:title", content: "Configurações — Cofri" },
       { property: "og:description", content: "Personalize a plataforma do seu jeito." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: SettingsPage,
@@ -190,7 +192,7 @@ function SettingsPage() {
               value={newAccount.balance || ""}
               onChange={(e) => setNewAccount({ ...newAccount, balance: Number(e.target.value) })}
             />
-            <button className="sticker flex items-center gap-1.5 bg-primary px-4 py-2 text-xs font-bold text-primary-foreground uppercase">
+            <button className="sticker flex items-center gap-1.5 bg-action px-4 py-2 text-xs font-bold text-action-foreground uppercase">
               <Plus className="size-3.5" /> Adicionar
             </button>
           </form>
@@ -206,7 +208,7 @@ function SettingsPage() {
           <div className="mt-4 flex flex-wrap gap-2">
             <button
               onClick={exportBackup}
-              className="sticker flex items-center gap-2 bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground uppercase"
+              className="sticker flex items-center gap-2 bg-action px-4 py-2.5 text-xs font-bold text-action-foreground uppercase"
             >
               <Download className="size-4" /> Exportar backup
             </button>

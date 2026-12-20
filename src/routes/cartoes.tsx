@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { CraftIcon } from "@/components/CraftIcon";
+import { craftColor, CRAFT_COLORS } from "@/lib/finance/colors";
 import { ProgressLine } from "@/components/Motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -21,6 +23,8 @@ export const Route = createFileRoute("/cartoes")({
       },
       { property: "og:title", content: "Cartões e faturas — Cofri" },
       { property: "og:description", content: "Limite, utilizado e disponível em cartões ilustrados." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CardsPage,
@@ -33,7 +37,7 @@ const empty = {
   limit: 0,
   dueDay: 10,
   bestDay: 3,
-  color: "#7C1F2E",
+  color: CRAFT_COLORS.burntRose,
   brand: "Mastercard",
 };
 
@@ -72,7 +76,7 @@ function CardsPage() {
             setForm(empty);
             setOpen(true);
           }}
-          className="sticker flex items-center gap-2 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground uppercase"
+          className="sticker flex items-center gap-2 bg-action px-5 py-3 text-sm font-bold text-action-foreground uppercase"
         >
           <Plus className="size-4" /> Novo cartão
         </button>
@@ -87,22 +91,22 @@ function CardsPage() {
                 onClick={() => setInvoice(c.id)}
                 className="block w-full p-6 text-left"
                 style={{
-                  background: `linear-gradient(135deg, ${c.color}, color-mix(in oklab, ${c.color} 60%, black))`,
+                  background: `color-mix(in oklab, ${craftColor(c.color)} 22%, var(--card))`,
                 }}
               >
-                <div className="flex items-start justify-between text-[oklch(0.97_0.01_85)]">
+                <div className="flex items-start justify-between text-foreground">
                   <div>
                     <p className="text-xs font-bold tracking-[0.18em] uppercase opacity-80">{c.bank}</p>
                     <p className="font-display text-2xl">{c.name}</p>
                   </div>
-                  <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
+                  <span className="rounded-full bg-card/65 px-3 py-1 text-xs font-semibold">
                     {c.brand}
                   </span>
                 </div>
-                <p className="mt-8 font-mono text-lg tracking-[0.3em] text-[oklch(0.97_0.01_85)]">
+                <p className="mt-8 font-mono text-lg tracking-[0.3em] text-foreground">
                   •••• •••• •••• {c.last4}
                 </p>
-                <div className="mt-4 flex justify-between text-xs font-semibold text-[oklch(0.97_0.01_85)] opacity-85">
+                <div className="mt-4 flex justify-between text-xs font-semibold text-foreground opacity-85">
                   <span>Vence dia {c.dueDay}</span>
                   <span>Melhor compra dia {c.bestDay}</span>
                 </div>
@@ -113,7 +117,7 @@ function CardsPage() {
                   <span className="text-expense">{fmt(used)}</span>
                 </div>
                 <div className="mt-2">
-                  <ProgressLine value={pct(used, c.limit)} color={c.color} />
+                  <ProgressLine value={pct(used, c.limit)} color={craftColor(c.color)} />
                 </div>
                 <div className="mt-3 flex justify-between text-xs font-semibold text-muted-foreground">
                   <span>Disponível {fmt(Math.max(0, c.limit - used))}</span>
@@ -147,7 +151,7 @@ function CardsPage() {
         <DialogContent className="max-h-[90vh] overflow-y-auto rounded-3xl bg-card sm:max-w-[600px]">
           <DialogHeader className="text-left">
             <p className="eyebrow">Fatura aberta</p>
-            <DialogTitle className="font-display text-3xl font-normal text-primary">
+            <DialogTitle className="font-display text-3xl font-bold text-primary">
               {invoiceCard?.bank} · {invoiceCard?.name}
             </DialogTitle>
           </DialogHeader>
@@ -172,12 +176,7 @@ function CardsPage() {
                   key={t.id}
                   className="flex items-center gap-3 rounded-2xl border border-border bg-background p-3"
                 >
-                  <span
-                    className="flex size-9 items-center justify-center rounded-full"
-                    style={{ backgroundColor: `${cat?.color}22`, color: cat?.color }}
-                  >
-                    <Icon className="size-4" />
-                  </span>
+                  <CraftIcon icon={Icon} swatch={craftColor(cat?.color)} size="md" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">{t.description}</p>
                     <p className="text-xs text-muted-foreground">
@@ -218,7 +217,7 @@ function CardsPage() {
         <DialogContent className="rounded-3xl bg-card sm:max-w-[520px]">
           <DialogHeader className="text-left">
             <p className="eyebrow">{form.id ? "Editar cartão" : "Novo cartão"}</p>
-            <DialogTitle className="font-display text-3xl font-normal text-primary">
+            <DialogTitle className="font-display text-3xl font-bold text-primary">
               Detalhes do plástico
             </DialogTitle>
           </DialogHeader>
@@ -268,7 +267,7 @@ function CardsPage() {
             </div>
             <button
               type="submit"
-              className="sticker sm:col-span-2 bg-primary px-4 py-3 text-sm font-bold text-primary-foreground uppercase"
+              className="sticker sm:col-span-2 bg-action px-4 py-3 text-sm font-bold text-action-foreground uppercase"
             >
               Salvar cartão
             </button>

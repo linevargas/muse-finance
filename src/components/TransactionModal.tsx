@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { useFinance } from "@/lib/finance/store";
+import { CraftIcon } from "@/components/CraftIcon";
 import { getIcon, ICON_KEYS } from "@/lib/finance/icons";
 import type { Transaction } from "@/lib/finance/types";
 
@@ -104,11 +105,11 @@ export function TransactionModal({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[92vh] overflow-y-auto rounded-3xl border-border bg-card p-0 sm:max-w-[620px]">
-        <div className="scallop-top h-6 w-full bg-accent" />
+        <div aria-hidden className="pattern-vichy h-7 w-full" />
         <div className="px-6 pb-7">
           <DialogHeader className="mb-5 text-left">
             <p className="eyebrow">{editing ? "Editar lançamento" : "Novo lançamento"}</p>
-            <DialogTitle className="font-display text-3xl font-normal text-primary">
+            <DialogTitle className="font-display text-3xl font-bold text-primary">
               {editing ? "Ajustar transação" : "O que aconteceu com seu dinheiro?"}
             </DialogTitle>
           </DialogHeader>
@@ -238,14 +239,14 @@ export function TransactionModal({
                               : "border-border bg-card text-muted-foreground hover:text-foreground"
                           }`}
                         >
-                          <Icon className="size-4" />
+                          <CraftIcon icon={Icon} size="xs" tone="pink" />
                         </button>
                       );
                     })}
                   </div>
                 </div>
                 <p className="mt-1.5 text-xs text-muted-foreground">
-                  {ICON_KEYS.length} ícones disponíveis — o escolhido aparece nas listas e no calendário.
+                  {ICON_KEYS.length} ícones disponíveis — o escolhido aparece nas listas de lançamentos.
                 </p>
               </div>
 
@@ -289,7 +290,7 @@ export function TransactionModal({
 
             <button
               type="submit"
-              className="sticker w-full bg-primary px-4 py-3 text-sm font-bold tracking-wide text-primary-foreground uppercase"
+              className="sticker w-full bg-action px-4 py-3 text-sm font-bold tracking-wide text-action-foreground uppercase"
             >
               {editing ? "Salvar alterações" : "Adicionar transação"}
             </button>

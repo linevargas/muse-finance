@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PiggyBank, Pencil, Plus, Trash2 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { CraftIcon } from "@/components/CraftIcon";
 import { CountUp, ProgressLine } from "@/components/Motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -21,6 +22,8 @@ export const Route = createFileRoute("/metas")({
       },
       { property: "og:title", content: "Metas — Cofri" },
       { property: "og:description", content: "Seus sonhos com prazo, progresso e imagem de capa." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: GoalsPage,
@@ -57,7 +60,7 @@ function GoalsPage() {
       action={
         <button
           onClick={openNew}
-          className="sticker flex items-center gap-2 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground uppercase"
+          className="sticker flex items-center gap-2 bg-action px-5 py-3 text-sm font-bold text-action-foreground uppercase"
         >
           <Plus className="size-4" /> Nova meta
         </button>
@@ -65,9 +68,7 @@ function GoalsPage() {
     >
       <section className="card-soft relative overflow-hidden bg-accent/40 p-7">
         <div className="flex flex-wrap items-center gap-6">
-          <span className="flex size-16 items-center justify-center rounded-full border border-primary/20 bg-card shadow-[var(--shadow-soft)]">
-            <PiggyBank className="size-8 text-primary" />
-          </span>
+          <CraftIcon icon={PiggyBank} tone="lime" size="xl" />
           <div className="flex-1">
             <p className="eyebrow">Total guardado</p>
             <p className="font-display text-5xl text-primary">
@@ -90,7 +91,7 @@ function GoalsPage() {
         <div className="mt-6">
           <ProgressLine value={pct(totalSaved, totalTarget)} color="var(--primary)" />
           <p className="mt-2 font-hand text-xl text-terracotta">
-            {pct(totalSaved, totalTarget)}% do caminho já percorrido ✦
+            {pct(totalSaved, totalTarget)}% do caminho já percorrido
           </p>
         </div>
       </section>
@@ -99,13 +100,17 @@ function GoalsPage() {
         {goals.map((g, i) => (
           <article
             key={g.id}
-            className="card-soft card-hover group relative overflow-hidden p-6"
+            className="card-soft card-hover group relative overflow-hidden p-6 pt-11"
             style={{ rotate: i % 2 ? "0.5deg" : "-0.5deg" }}
           >
+            <div aria-hidden className={`absolute inset-x-0 top-0 h-5 ${i % 2 ? "pattern-vichy" : "pattern-stripes"}`} />
             {g.image && (
               <img
                 src={g.image}
                 alt=""
+                width={600}
+                height={400}
+                loading="lazy"
                 className="absolute inset-0 size-full object-cover opacity-20"
               />
             )}
@@ -117,7 +122,7 @@ function GoalsPage() {
                   </p>
                   <h2 className="mt-1 text-3xl text-primary">{g.name}</h2>
                 </div>
-                <div className="flex gap-1 opacity-0 transition-opacity group-hover:opacity-100">
+                <div className="flex gap-1 opacity-100 transition-opacity">
                   <button
                     className="rounded-full p-2 hover:bg-accent"
                     onClick={() => {
@@ -168,7 +173,7 @@ function GoalsPage() {
         <DialogContent className="rounded-3xl bg-card sm:max-w-[520px]">
           <DialogHeader className="text-left">
             <p className="eyebrow">{form.id ? "Editar meta" : "Nova meta"}</p>
-            <DialogTitle className="font-display text-3xl font-normal text-primary">
+            <DialogTitle className="font-display text-3xl font-bold text-primary">
               O que você quer conquistar?
             </DialogTitle>
           </DialogHeader>
@@ -239,7 +244,7 @@ function GoalsPage() {
             </div>
             <button
               type="submit"
-              className="sticker w-full bg-primary px-4 py-3 text-sm font-bold text-primary-foreground uppercase"
+              className="sticker w-full bg-action px-4 py-3 text-sm font-bold text-action-foreground uppercase"
             >
               Salvar meta
             </button>

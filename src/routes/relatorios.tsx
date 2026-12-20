@@ -13,6 +13,7 @@ import {
   YAxis,
 } from "recharts";
 import { AppShell } from "@/components/AppShell";
+import { craftColor } from "@/lib/finance/colors";
 import { MonthPicker, keyOf } from "@/components/MonthPicker";
 import { useFinance } from "@/lib/finance/store";
 import { formatCurrency, MONTHS, monthKey } from "@/lib/finance/format";
@@ -73,7 +74,7 @@ function ReportsPage() {
     return [...map.entries()]
       .map(([id, value]) => {
         const c = categories.find((x) => x.id === id);
-        return { name: c?.name ?? "Outros", value, color: c?.color ?? "#B4472F" };
+        return { name: c?.name ?? "Outros", value, color: craftColor(c?.color) };
       })
       .sort((a, b) => b.value - a.value)
       .slice(0, 8);
@@ -109,9 +110,10 @@ function ReportsPage() {
       action={<MonthPicker value={period} onChange={setPeriod} />}
     >
       {/* Cabeçalho em folha vinho, no template da referência */}
-      <section className="overflow-hidden rounded-[2rem] bg-primary p-4 sm:p-7">
-        <div className="scallop-dots mb-[-1px] h-6 w-full" />
-        <div className="bg-card px-5 py-7 sm:px-8">
+      <section className="relative overflow-hidden rounded-[2rem] border border-dark-khaki/15 bg-soft-blush p-4 pt-9 sm:p-7 sm:pt-11">
+        <div aria-hidden className="pattern-checker absolute inset-x-0 top-0 h-5" />
+        
+        <div className="stitch-border rounded-[25px_29px_24px_28px] bg-card px-5 py-7 sm:px-8">
           <p className="text-center text-[0.7rem] font-bold tracking-[0.2em] text-terracotta uppercase">
             Resumo de {MONTHS[period.m]} {period.y}
           </p>
