@@ -68,7 +68,7 @@ function CardsPage() {
   return (
     <AppShell
       eyebrow="Plásticos"
-      title="Seus cartões, sem susto no fim do mês"
+      title="Cartões"
       subtitle="Limite, disponível, fatura aberta e parcelas futuras em um único lugar."
       action={
         <button

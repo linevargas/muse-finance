@@ -66,7 +66,7 @@ function TransactionsPage() {
   return (
     <AppShell
       eyebrow="Histórico"
-      title="Cada centavo tem sua história"
+      title="Transações"
       subtitle="Filtre por tipo, categoria, cartão ou conta e encontre qualquer lançamento em segundos."
       action={
         <button

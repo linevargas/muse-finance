@@ -105,7 +105,7 @@ function ReportsPage() {
   return (
     <AppShell
       eyebrow="Panorama"
-      title="Relatórios para enxergar padrões"
+      title="Relatórios"
       subtitle="Escolha o período e acompanhe seis meses de história financeira em gráficos suaves."
       action={<MonthPicker value={period} onChange={setPeriod} />}
     >

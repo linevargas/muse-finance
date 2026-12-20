@@ -46,7 +46,7 @@ function SettingsPage() {
   return (
     <AppShell
       eyebrow="Ajustes"
-      title="A plataforma do seu jeito"
+      title="Configurações"
       subtitle="Perfil, aparência, moeda, contas bancárias e preferências de notificação."
     >
       <div className="grid gap-6 lg:grid-cols-2">

@@ -55,7 +55,7 @@ function GoalsPage() {
   return (
     <AppShell
       eyebrow="Sonhos com prazo"
-      title="Metas que parecem um álbum de recortes"
+      title="Metas"
       subtitle="Guarde, acompanhe e comemore. Cada meta ganha imagem, prazo e barra de progresso."
       action={
         <button

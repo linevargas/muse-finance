@@ -45,7 +45,7 @@ function CategoriesPage() {
   return (
     <AppShell
       eyebrow="Organização"
-      title="Categorias com cara de coleção"
+      title="Categorias"
       subtitle="Cada categoria ganha ícone, cor e descrição — e pinta seus gráficos automaticamente."
       action={
         <button
