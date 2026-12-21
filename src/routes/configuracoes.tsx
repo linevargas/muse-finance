@@ -49,7 +49,7 @@ function SettingsPage() {
       title="Configurações"
       subtitle="Perfil, aparência, moeda, contas bancárias e preferências de notificação."
     >
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="settings-collection">
         <section className="card-soft p-6">
           <p className="eyebrow">Perfil</p>
           <h2 className="mb-4 text-2xl text-primary">Quem está no comando</h2>

@@ -15,10 +15,10 @@ export function MonthPicker({
   };
 
   const select =
-    "rounded-[12px_14px_11px_13px] border border-dark-khaki/15 bg-card px-2.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-foreground outline-none focus:ring-2 focus:ring-ring/40";
+    "rounded-full border-0 bg-transparent px-1 py-1.5 text-xs font-medium tracking-normal text-foreground outline-none focus:ring-2 focus:ring-ring/40";
 
   return (
-    <div className="stitch-border flex flex-wrap items-center gap-1.5 rounded-[22px_25px_20px_24px] border border-dark-khaki/10 bg-secondary px-2 py-2 shadow-[var(--shadow-soft)]">
+    <div className="club-month-picker flex items-center gap-1 rounded-full border border-border bg-card px-2 py-2">
       <button
         onClick={() => move(-1)}
         aria-label="Mês anterior"

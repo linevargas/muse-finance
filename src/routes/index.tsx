@@ -129,25 +129,24 @@ function Dashboard() {
   return (
     <AppShell
       eyebrow={`${MONTHS[period.m]} de ${period.y}`}
-      title={`Olá, ${settings.name.split(" ")[0]}. Seu dinheiro está bem cuidado.`}
-      subtitle="Um panorama editorial das suas finanças: escolha o período e veja tudo se reorganizar."
+      title={<>Oi, <em className="text-primary">{settings.name.split(" ")[0]}</em></>}
       action={<MonthPicker value={period} onChange={setPeriod} />}
     >
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="dashboard-summaries">
         {stats.map((s, i) => (
           <article
             key={s.label}
-            className={`card-soft card-hover relative overflow-hidden p-6 ${s.surface}`}
+            className={`summary-tile summary-tile-${i}`}
             style={{ animationDelay: `${i * 80}ms` }}
           >
             <div className="flex items-start justify-between">
               <p className="eyebrow">{s.label}</p>
-              <CraftIcon icon={s.icon} tone={s.tone} size="lg" />
+              <s.icon className="size-4 opacity-50" />
             </div>
-            <p className="mt-4 font-display text-4xl" style={{ color: s.color }}>
+            <p className="mt-6 font-display text-[2.1rem] text-foreground">
               <CountUp value={s.value} format={fmt} />
             </p>
-            <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+            <p className="mt-5 flex items-center gap-1.5 text-[10px] text-foreground/70">
               {s.change >= 0 ? (
                 <TrendingUp className="size-3.5" />
               ) : (
@@ -160,48 +159,13 @@ function Dashboard() {
         ))}
       </div>
 
-      {/* Progresso financeiro */}
-      <section className="card-soft stitch-border mt-6 bg-soft-blush/45 p-6">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="eyebrow">Progresso financeiro</p>
-            <h2 className="text-2xl text-primary">
-              Como {MONTHS[period.m].toLowerCase()} está se desenhando
-            </h2>
-          </div>
-          <p className="font-hand text-2xl text-action">seguindo o plano</p>
-        </div>
-        <div className="mt-5 flex h-4 w-full overflow-hidden rounded-full bg-muted">
-          <div
-            className="h-full transition-all duration-700"
-            style={{ width: `${(cur.income / total) * 100}%`, backgroundColor: "var(--income)" }}
-          />
-          <div
-            className="h-full transition-all duration-700"
-            style={{ width: `${(cur.expense / total) * 100}%`, backgroundColor: "var(--expense)" }}
-          />
-        </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          {[
-            ["Receitas", cur.income, "var(--income)"],
-            ["Despesas", cur.expense, "var(--expense)"],
-            ["Saldo", cur.balance, "var(--primary)"],
-          ].map(([label, value, color]) => (
-            <div key={label as string} className="rounded-2xl bg-muted/60 px-4 py-3">
-              <p className="eyebrow">{label as string}</p>
-              <p className="font-display text-xl" style={{ color: color as string }}>
-                {fmt(value as number)}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
+      <div className="dashboard-analysis-grid">
       {/* Gastos por categoria */}
-      <section className="card-soft mt-6 p-6">
+      <section className="club-panel dashboard-analysis">
+        <span className="club-stamp">confie<br />no processo<small>um dia de cada vez</small></span>
         <p className="eyebrow">Gastos por categoria</p>
-        <h2 className="text-2xl text-primary">Onde o dinheiro passeou</h2>
-        <div className="mt-4 grid gap-6 sm:grid-cols-[220px_1fr] sm:items-center">
+        <h2 className="text-2xl text-foreground">Onde o dinheiro passeou</h2>
+        <div className="mt-5 grid gap-5">
           <div className="mx-auto h-[210px] w-[210px]">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -229,7 +193,7 @@ function Dashboard() {
               </PieChart>
             </ResponsiveContainer>
           </div>
-          <ul className="grid gap-2.5 sm:grid-cols-2">
+          <ul className="grid gap-3 grid-cols-1">
             {byCategory.slice(0, 6).map((c) => {
               const Icon = getIcon(c.icon);
               return (
@@ -256,10 +220,48 @@ function Dashboard() {
         </div>
       </section>
 
+      {/* Insights */}
+      <section className="club-panel dashboard-insights">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="eyebrow">Insights</p>
+            <h2 className="text-xl text-foreground">
+              Como {MONTHS[period.m].toLowerCase()} está se desenhando
+            </h2>
+          </div>
+          <p className="font-hand text-2xl text-action">seguindo o plano</p>
+        </div>
+        <div className="mt-5 flex h-4 w-full overflow-hidden rounded-full bg-muted">
+          <div
+            className="h-full transition-all duration-700"
+            style={{ width: `${(cur.income / total) * 100}%`, backgroundColor: "var(--income)" }}
+          />
+          <div
+            className="h-full transition-all duration-700"
+            style={{ width: `${(cur.expense / total) * 100}%`, backgroundColor: "var(--expense)" }}
+          />
+        </div>
+        <div className="mt-4 grid gap-3 grid-cols-2">
+          {[
+            ["Receitas", cur.income, "var(--income)"],
+            ["Despesas", cur.expense, "var(--expense)"],
+            ["Saldo", cur.balance, "var(--primary)"],
+          ].map(([label, value, color]) => (
+            <div key={label as string} className="rounded-2xl bg-muted/60 px-4 py-3">
+              <p className="eyebrow">{label as string}</p>
+              <p className="font-display text-xl" style={{ color: color as string }}>
+                {fmt(value as number)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      </div>
       {/* Faixa listrada — assistente Cofri + metas */}
-      <section className="relative mt-8 overflow-hidden rounded-[2rem] border border-dark-khaki/15 bg-soft-blush/45 px-5 py-10 sm:px-10 sm:py-14">
-        <div aria-hidden className="pattern-stripes absolute inset-x-0 top-0 h-7" />
-        <div className="grid items-center gap-10 lg:grid-cols-2">
+      <section className="club-panel dashboard-assistant mt-6">
+        
+        <div className="grid items-start gap-7 md:grid-cols-2">
           {/* Cartão do assistente */}
           <div className="relative mx-auto w-full max-w-[430px]">
             <span aria-hidden className="tape-strip absolute -top-4 left-6 h-10 w-28 rotate-[-6deg] opacity-90" />
@@ -268,7 +270,7 @@ function Dashboard() {
               <br />
               fin.
             </span>
-            <div className="stitch-border relative rounded-[28px_34px_27px_32px] border border-dark-khaki/15 bg-card p-7 shadow-[var(--shadow-lift)]">
+            <div className="relative">
               <CraftIcon icon={PiggyBank} tone="pink" size="xl" />
               <h2 className="mt-5 font-display text-3xl leading-none text-primary">Cofri</h2>
               <p className="eyebrow mt-2">Seu assistente financeiro</p>
@@ -314,7 +316,7 @@ function Dashboard() {
             <span className="inline-block rounded-full bg-card px-5 py-2 text-[0.7rem] font-bold tracking-[0.18em] text-terracotta uppercase">
               Metas · Objetivos · Sonhos
             </span>
-            <h2 className="mt-5 font-display text-4xl leading-[1.1] text-primary sm:text-5xl">
+            <h2 className="mt-5 font-display text-3xl leading-[1.1] text-foreground">
               Seu dinheiro tem
               <br />
               destino certo

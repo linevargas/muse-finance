@@ -82,11 +82,11 @@ function CardsPage() {
         </button>
       }
     >
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="credit-collection">
         {cards.map((c) => {
           const used = usedByCard.get(c.id) ?? 0;
           return (
-            <article key={c.id} className="card-soft card-hover overflow-hidden">
+            <article key={c.id} className="credit-collection-row">
               <button
                 onClick={() => setInvoice(c.id)}
                 className="block w-full p-6 text-left"

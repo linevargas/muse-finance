@@ -110,19 +110,19 @@ function ReportsPage() {
       action={<MonthPicker value={period} onChange={setPeriod} />}
     >
       {/* Cabeçalho em folha vinho, no template da referência */}
-      <section className="relative overflow-hidden rounded-[2rem] border border-dark-khaki/15 bg-soft-blush p-4 pt-9 sm:p-7 sm:pt-11">
-        <div aria-hidden className="pattern-checker absolute inset-x-0 top-0 h-5" />
+      <section className="reports-summary club-panel">
         
-        <div className="stitch-border rounded-[25px_29px_24px_28px] bg-card px-5 py-7 sm:px-8">
+        
+        <div className="reports-summary-inner">
           <p className="text-center text-[0.7rem] font-bold tracking-[0.2em] text-terracotta uppercase">
             Resumo de {MONTHS[period.m]} {period.y}
           </p>
           <h2 className="mt-1 text-center font-display text-3xl text-primary">
             O período em quatro números
           </h2>
-          <div className="mt-6 grid-frame grid grid-cols-2 overflow-hidden lg:grid-cols-4">
+          <div className="report-highlights">
             {highlights.map(([label, detail, value]) => (
-              <article key={label} className="grid-frame border-t-0 border-l-0 p-5">
+              <article key={label} className="report-highlight">
                 <p className="eyebrow">{label}</p>
                 <p className="mt-2 truncate text-xs text-muted-foreground">{detail}</p>
                 <p className="mt-1 font-display text-2xl leading-snug text-primary">{value}</p>

@@ -54,9 +54,8 @@ function GoalsPage() {
 
   return (
     <AppShell
-      eyebrow="Sonhos com prazo"
+      eyebrow="Objetivos"
       title="Metas"
-      subtitle="Guarde, acompanhe e comemore. Cada meta ganha imagem, prazo e barra de progresso."
       action={
         <button
           onClick={openNew}
@@ -66,108 +65,54 @@ function GoalsPage() {
         </button>
       }
     >
-      <section className="card-soft relative overflow-hidden bg-accent/40 p-7">
-        <div className="flex flex-wrap items-center gap-6">
-          <CraftIcon icon={PiggyBank} tone="lime" size="xl" />
-          <div className="flex-1">
-            <p className="eyebrow">Total guardado</p>
-            <p className="font-display text-5xl text-primary">
-              <CountUp value={totalSaved} format={fmt} />
-            </p>
+      <section className="goals-overview">
+        <div aria-hidden className="goals-checker" />
+        <p className="club-overline">Guardado até agora</p>
+        <div className="goals-overview-row">
+          <div>
+            <p className="goals-total"><CountUp value={totalSaved} format={fmt} /></p>
+            <p className="mt-1 text-xs text-muted-foreground">de {fmt(totalTarget)} · faltam {fmt(Math.max(0, totalTarget - totalSaved))}</p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <p className="eyebrow">Meta total</p>
-              <p className="font-display text-2xl">{fmt(totalTarget)}</p>
-            </div>
-            <div>
-              <p className="eyebrow">Falta guardar</p>
-              <p className="font-display text-2xl text-terracotta">
-                {fmt(Math.max(0, totalTarget - totalSaved))}
-              </p>
-            </div>
+          <div className="flex flex-wrap gap-2">
+            <span className="club-dark-pill">{pct(totalSaved, totalTarget)}% do total</span>
+            <span className="club-light-pill">{goals.length} metas</span>
           </div>
         </div>
-        <div className="mt-6">
-          <ProgressLine value={pct(totalSaved, totalTarget)} color="var(--primary)" />
-          <p className="mt-2 font-hand text-xl text-terracotta">
-            {pct(totalSaved, totalTarget)}% do caminho já percorrido
-          </p>
-        </div>
+        <div className="mt-5"><ProgressLine value={pct(totalSaved, totalTarget)} color="var(--foreground)" /></div>
+        <p className="mt-2 font-hand text-lg text-primary">{pct(totalSaved, totalTarget)}% do caminho já percorrido</p>
       </section>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
-        {goals.map((g, i) => (
-          <article
-            key={g.id}
-            className="card-soft card-hover group relative overflow-hidden p-6 pt-11"
-            style={{ rotate: i % 2 ? "0.5deg" : "-0.5deg" }}
-          >
-            <div aria-hidden className={`absolute inset-x-0 top-0 h-5 ${i % 2 ? "pattern-vichy" : "pattern-stripes"}`} />
-            {g.image && (
-              <img
-                src={g.image}
-                alt=""
-                width={600}
-                height={400}
-                loading="lazy"
-                className="absolute inset-0 size-full object-cover opacity-20"
-              />
-            )}
-            <div className="relative">
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="eyebrow">
-                    Até {new Date(g.deadline).toLocaleDateString("pt-BR", { month: "long", year: "numeric" })}
-                  </p>
-                  <h2 className="mt-1 text-3xl text-primary">{g.name}</h2>
-                </div>
-                <div className="flex gap-1 opacity-100 transition-opacity">
-                  <button
-                    className="rounded-full p-2 hover:bg-accent"
-                    onClick={() => {
-                      setForm(g);
-                      setOpen(true);
-                    }}
-                    aria-label="Editar meta"
-                  >
-                    <Pencil className="size-4" />
-                  </button>
-                  <button
-                    className="rounded-full p-2 text-expense hover:bg-accent"
-                    onClick={() => removeGoal(g.id)}
-                    aria-label="Excluir meta"
-                  >
-                    <Trash2 className="size-4" />
-                  </button>
-                </div>
+      <section className="goal-collection">
+        <div className="mb-5 flex items-center justify-between">
+          <p className="club-overline">Seus objetivos · {goals.length}</p>
+          <span className="club-stamp">Small<br />steps<br />daily<small>um pouco por dia</small></span>
+        </div>
+        <div className="goal-list">
+          {goals.map((g, i) => (
+            <article key={g.id} className="goal-row">
+              <div className={`goal-art goal-art-${i % 4}`}>
+                {g.image ? <img src={g.image} alt="" width={160} height={160} loading="lazy" className="size-full object-cover" /> : <><CraftIcon icon={PiggyBank} tone={i % 2 ? "blue" : "pink"} size="xl" /><span className="font-hand text-lg">meu próximo passo</span></>}
               </div>
-              {g.description && (
-                <p className="mt-2 text-sm text-muted-foreground">{g.description}</p>
-              )}
-              <div className="mt-5 flex items-end justify-between">
-                <div>
-                  <p className="eyebrow">Guardado</p>
-                  <p className="font-display text-2xl text-income">{fmt(g.saved)}</p>
+              <div className="goal-row-main">
+                <p className="club-overline">Até {new Date(g.deadline).toLocaleDateString("pt-BR", { month: "long", year: "numeric" })}</p>
+                <h2 className="mt-2 font-display text-2xl">{g.name}</h2>
+                {g.description && <p className="mt-1 text-xs text-muted-foreground">{g.description}</p>}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span><strong className="font-display text-xl text-foreground">{fmt(g.saved)}</strong> <span className="text-muted-foreground">guardados</span></span>
+                  <span className="text-muted-foreground">Falta {fmt(Math.max(0, g.target - g.saved))}</span>
                 </div>
-                <div className="text-right">
-                  <p className="eyebrow">Falta</p>
-                  <p className="font-display text-2xl text-terracotta">
-                    {fmt(Math.max(0, g.target - g.saved))}
-                  </p>
-                </div>
+                <div className="mt-3"><ProgressLine value={pct(g.saved, g.target)} color="var(--foreground)" /></div>
+                <div className="mt-2 flex justify-between text-[10px] text-muted-foreground"><span>{pct(g.saved, g.target)}% concluído</span><span>Meta: {fmt(g.target)}</span></div>
               </div>
-              <div className="mt-4">
-                <ProgressLine value={pct(g.saved, g.target)} color="var(--terracotta)" />
-                <div className="mt-2 flex justify-between text-xs font-semibold text-muted-foreground">
-                  <span>{pct(g.saved, g.target)}% concluído</span>
-                  <span>Meta: {fmt(g.target)}</span>
-                </div>
+              <div className="goal-row-actions">
+                <button className="club-icon-button" onClick={() => { setForm(g); setOpen(true); }} aria-label="Editar meta"><Pencil className="size-4" /></button>
+                <button className="club-icon-button text-expense" onClick={() => removeGoal(g.id)} aria-label="Excluir meta"><Trash2 className="size-4" /></button>
               </div>
-            </div>
-          </article>
-        ))}
-      </div>
+            </article>
+          ))}
+        </div>
+        {goals.length === 0 && <div className="club-empty"><CraftIcon icon={PiggyBank} tone="pink" size="xl" /><h2 className="mt-5 font-display text-2xl">Crie sua primeira meta</h2><p className="mt-2 text-sm text-muted-foreground">Viagens, reserva de emergência, um carro novo — comece a juntar hoje.</p><button onClick={openNew} className="club-primary-button mt-6">Nova meta</button></div>}
+      </section>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="rounded-3xl bg-card sm:max-w-[520px]">

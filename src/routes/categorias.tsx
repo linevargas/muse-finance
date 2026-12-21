@@ -59,12 +59,12 @@ function CategoriesPage() {
         </button>
       }
     >
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="category-ledger">
         {categories.map((c) => {
           const Icon = getIcon(c.icon);
           const count = transactions.filter((t) => t.categoryId === c.id).length;
           return (
-            <article key={c.id} className="card-soft card-hover group bg-soft-blush/35 p-4">
+            <article key={c.id} className="category-ledger-row">
               <div className="flex items-start justify-between">
                 <CraftIcon icon={Icon} swatch={craftColor(c.color)} size="lg" />
                 <div className="flex gap-1 opacity-100 transition-opacity">
